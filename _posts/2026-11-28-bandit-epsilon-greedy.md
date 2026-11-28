@@ -1,14 +1,14 @@
 ---
-title: "Experiment: How much exploration does a 10-armed bandit need?"
-date: 2026-11-28 20:00:00 +0530
-categories: [Experiments, Reinforcement Learning]
-tags: [bandits, exploration, epsilon-greedy]
-math: true
-pin: true
+layout: post
+title: "Experiment: how much exploration does a 10-armed bandit need?"
+date: 2026-11-28 20:00:00+0530
+description: epsilon-greedy agents on the classic 10-armed testbed, with plots and code
+tags: reinforcement-learning bandits exploration
+categories: experiments
+related_posts: false
 ---
 
 > This is a sample experiment log to show the post format. Replace it with your own experiments, or delete it.
-{: .prompt-info }
 
 ## TL;DR
 
@@ -22,7 +22,7 @@ A purely greedy agent locks onto whichever arm looks good early and never finds 
 
 | Item         | Value                                   |
 | ------------ | --------------------------------------- |
-| Environment  | 10 arms, $q_*(a) \sim \mathcal{N}(0, 1)$, reward $\sim \mathcal{N}(q_*(a), 1)$ |
+| Environment  | 10 arms, $$q_*(a) \sim \mathcal{N}(0, 1)$$, reward $$\sim \mathcal{N}(q_*(a), 1)$$ |
 | Agents       | ε-greedy with ε ∈ {0, 0.01, 0.1}        |
 | Steps / runs | 1,000 steps, averaged over 500 runs     |
 | Seed         | 0                                       |
@@ -53,11 +53,11 @@ Averages over the last 100 steps:
 | 0.01 | 1.27        | 58.8%            |
 | 0.1  | **1.41**    | **82.2%**        |
 
-![Average reward per step](/assets/img/posts/2026-11-28-bandit-epsilon-greedy/reward.png){: w="700" }
-_Average reward per step for each ε._
+{% include figure.liquid loading="eager" path="assets/img/posts/2026-11-28-bandit-epsilon-greedy/reward.png" class="img-fluid rounded z-depth-1" %}
+<div class="caption">Average reward per step for each ε.</div>
 
-![Percent optimal action](/assets/img/posts/2026-11-28-bandit-epsilon-greedy/optimal.png){: w="700" }
-_How often each agent picks the truly best arm._
+{% include figure.liquid loading="eager" path="assets/img/posts/2026-11-28-bandit-epsilon-greedy/optimal.png" class="img-fluid rounded z-depth-1" %}
+<div class="caption">How often each agent picks the truly best arm.</div>
 
 ## Code
 

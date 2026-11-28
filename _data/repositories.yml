@@ -1,0 +1,8 @@
+github_users:
+  - james92kj
+
+repo_description_lines_max: 2
+
+# Add repos you want to feature, e.g.:
+github_repos:
+  - james92kj/james92kj.github.io

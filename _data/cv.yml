@@ -1,0 +1,38 @@
+# Your CV, rendered at /cv/. Fill in each section; delete any you don't need.
+# Format reference: https://github.com/alshedivat/al-folio (rendercv format).
+cv:
+  name: James
+  label: Machine Learning & Deep Learning
+  summary: I build and test machine learning systems, and I log my experiments and results publicly on this site.
+
+  social_networks:
+    - network: GitHub
+      username: james92kj
+
+  sections:
+    Experience:
+      - company: Add your company or lab
+        position: Your role
+        location: City, Country
+        start_date: 2024
+        end_date: present
+        highlights:
+          - What you built or improved, with a number if you have one.
+
+    Education:
+      - institution: Add your university
+        area: Your field
+        studyType: Degree
+        start_date: 2018
+        end_date: 2022
+
+    Skills:
+      - name: Machine Learning
+        icon: fa-solid fa-brain
+        keywords: "Deep learning, reinforcement learning, PyTorch, NumPy"
+
+    Projects:
+      - name: Exploration in multi-armed bandits
+        summary: Compared epsilon-greedy agents on the 10-armed testbed; epsilon = 0.1 found the best arm 82% of the time versus 35% for pure greedy.
+        start_date: 2026-11-28
+        end_date: 2026-11-28

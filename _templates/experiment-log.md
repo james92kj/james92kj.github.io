@@ -1,15 +1,12 @@
 ---
 # Copy this file to _posts/YYYY-MM-DD-short-title.md and fill it in.
+layout: post
 title: "Experiment: <what you tested>"
-date: 2026-01-01 10:00:00 +0530
-categories: [Experiments, <Area e.g. RL / Vision / NLP>]
-tags: [<model>, <dataset>, <technique>]
-math: true        # enables LaTeX math via MathJax
-mermaid: false    # set true for diagrams
-pin: false
-# image:
-#   path: /assets/img/posts/YYYY-MM-DD-short-title/cover.png
-#   alt: One-line description of the cover image
+date: 2026-01-01 10:00:00+0530
+description: one line shown in the blog list
+tags: model dataset technique
+categories: experiments
+related_posts: false
 ---
 
 ## TL;DR
@@ -22,21 +19,19 @@ What you expected to happen and why.
 
 ## Setup
 
-| Item        | Value                 |
-| ----------- | --------------------- |
-| Model       |                       |
-| Dataset     |                       |
-| Hardware    | e.g. 1x RTX 4090      |
-| Seeds / runs|                       |
-| Code        | [repo/commit](https://github.com/james92kj/) |
+| Item         | Value                 |
+| ------------ | --------------------- |
+| Model        |                       |
+| Dataset      |                       |
+| Hardware     | e.g. 1x RTX 4090      |
+| Seeds / runs |                       |
+| Code         | [repo/commit](https://github.com/james92kj/) |
 
-Key equation, if any:
+Key equation, if any (math uses double dollar signs, inline too: $$\eta = 3 \times 10^{-4}$$):
 
 $$
 \mathcal{L}(\theta) = \mathbb{E}_{(x,y)\sim\mathcal{D}}\left[\ell(f_\theta(x), y)\right]
 $$
-
-Inline math works too: $\eta = 3 \times 10^{-4}$.
 
 ## Results
 
@@ -45,8 +40,8 @@ Inline math works too: $\eta = 3 \times 10^{-4}$.
 | Baseline |          |          |
 | Ours     |          |          |
 
-![Result plot](/assets/img/posts/YYYY-MM-DD-short-title/plot.png){: w="700" }
-_Caption: what the plot shows._
+{% include figure.liquid loading="eager" path="assets/img/posts/YYYY-MM-DD-short-title/plot.png" class="img-fluid rounded z-depth-1" %}
+<div class="caption">What the plot shows.</div>
 
 ## Code
 
@@ -56,8 +51,8 @@ _Caption: what the plot shows._
 
 ## What I learned
 
-- 
+-
 
 ## Next steps
 
-- 
+-
