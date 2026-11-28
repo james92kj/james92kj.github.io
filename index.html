@@ -4,7 +4,7 @@ layout: default
 <section class="hero" id="about">
   {% if site.avatar %}<img class="avatar" src="{{ site.avatar | relative_url }}" alt="Photo of {{ site.author }}">{% endif %}
   <div>
-    <h1 class="hello">Hi, I'm {{ site.author }}<span class="cursor" aria-hidden="true">_</span></h1>
+    <h1 class="hello">Hi, I'm {{ site.author }}</h1>
     <ul class="links">
       {% for l in site.links %}
       <li><a href="{{ l.url }}" rel="me noopener">{% include icon.html name=l.icon %}<span>{{ l.name }}</span></a></li>
