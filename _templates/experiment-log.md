@@ -1,12 +1,10 @@
 ---
 # Copy this file to _posts/YYYY-MM-DD-short-title.md and fill it in.
-layout: post
 title: "Experiment: <what you tested>"
 date: 2026-01-01 10:00:00+0530
 description: one line shown in the blog list
-tags: model dataset technique
-categories: experiments
-related_posts: false
+tags: [model, dataset, technique]
+math: true   # loads MathJax for this post
 ---
 
 ## TL;DR
@@ -40,8 +38,8 @@ $$
 | Baseline |          |          |
 | Ours     |          |          |
 
-{% include figure.liquid loading="eager" path="assets/img/posts/YYYY-MM-DD-short-title/plot.png" class="img-fluid rounded z-depth-1" %}
-<div class="caption">What the plot shows.</div>
+![What the plot shows.](/assets/img/posts/YYYY-MM-DD-short-title/plot.png)
+*What the plot shows.*
 
 ## Code
 

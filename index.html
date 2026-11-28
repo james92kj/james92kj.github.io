@@ -1,0 +1,52 @@
+---
+layout: default
+---
+<section class="hero" id="about">
+  {% if site.avatar %}<img class="avatar" src="{{ site.avatar | relative_url }}" alt="Photo of {{ site.author }}">{% endif %}
+  <div>
+    <h1 class="hello">Hi, I'm {{ site.author }}<span class="cursor" aria-hidden="true">_</span></h1>
+    <ul class="links">
+      {% for l in site.links %}
+      <li><a href="{{ l.url }}" rel="me noopener">{% include icon.html name=l.icon %}<span>{{ l.name }}</span></a></li>
+      {% endfor %}
+      <li><a href="{{ '/feed.xml' | relative_url }}">{% include icon.html name="rss" %}<span>RSS</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="prose about">
+  {% capture about %}{% include about.md %}{% endcapture %}
+  {{ about | markdownify }}
+</section>
+
+<section id="projects">
+  <h2 class="section-title"><span class="hash">##</span> Projects</h2>
+  <ul class="cards">
+    {% for p in site.data.projects %}
+    <li class="card">
+      <div class="card-head">
+        <h3>{% if p.link %}<a href="{{ p.link | relative_url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>
+        {% if p.year %}<span class="muted">{{ p.year }}</span>{% endif %}
+      </div>
+      <p>{{ p.summary }}</p>
+      <p class="card-foot">
+        {% for t in p.tags %}<span class="tag">#{{ t | replace: ' ', '-' }}</span>{% endfor %}
+        {% if p.repo %}<a class="repo" href="{{ p.repo }}">code →</a>{% endif %}
+      </p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section id="experiments">
+  <h2 class="section-title"><span class="hash">##</span> Latest experiments</h2>
+  <ul class="post-list">
+    {% for post in site.posts limit: 5 %}
+    <li>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    </li>
+    {% endfor %}
+  </ul>
+  <p><a class="more" href="{{ '/experiments/' | relative_url }}">all experiments →</a></p>
+</section>

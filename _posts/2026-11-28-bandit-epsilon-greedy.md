@@ -1,11 +1,9 @@
 ---
-layout: post
 title: "Experiment: how much exploration does a 10-armed bandit need?"
 date: 2026-11-28 20:00:00+0530
 description: epsilon-greedy agents on the classic 10-armed testbed, with plots and code
-tags: reinforcement-learning bandits exploration
-categories: experiments
-related_posts: false
+tags: [reinforcement-learning, bandits, exploration]
+math: true
 ---
 
 > This is a sample experiment log to show the post format. Replace it with your own experiments, or delete it.
@@ -53,11 +51,11 @@ Averages over the last 100 steps:
 | 0.01 | 1.27        | 58.8%            |
 | 0.1  | **1.41**    | **82.2%**        |
 
-{% include figure.liquid loading="eager" path="assets/img/posts/2026-11-28-bandit-epsilon-greedy/reward.png" class="img-fluid rounded z-depth-1" %}
-<div class="caption">Average reward per step for each ε.</div>
+![Average reward per step for each ε.](/assets/img/posts/2026-11-28-bandit-epsilon-greedy/reward.png)
+*Average reward per step for each ε.*
 
-{% include figure.liquid loading="eager" path="assets/img/posts/2026-11-28-bandit-epsilon-greedy/optimal.png" class="img-fluid rounded z-depth-1" %}
-<div class="caption">How often each agent picks the truly best arm.</div>
+![How often each agent picks the truly best arm.](/assets/img/posts/2026-11-28-bandit-epsilon-greedy/optimal.png)
+*How often each agent picks the truly best arm.*
 
 ## Code
 

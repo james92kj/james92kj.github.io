@@ -1,14 +1,24 @@
 # Bellman Bytes
 
-Personal portfolio and ML experiment log, built with [Jekyll](https://jekyllrb.com) and the [al-folio](https://github.com/alshedivat/al-folio) theme, hosted free on GitHub Pages at <https://bellmanbytes.dev>.
+James's portfolio and ML experiment log. A small custom Jekyll site (no theme), hosted free on GitHub Pages. GitHub builds it automatically from the `main` branch.
 
-## Write a new experiment post
+## Add an experiment
 
-1. Copy `_templates/experiment-log.md` to `_posts/YYYY-MM-DD-short-title.md`.
+1. Copy `_templates/experiment-log.md` to `_posts/YYYY-MM-DD-short-title.md` and fill it in.
 2. Put plots in `assets/img/posts/YYYY-MM-DD-short-title/`.
-3. Commit and push to `main`. GitHub Actions builds and deploys in about 2 minutes.
+3. Commit and push to `main`. It's live in about a minute at `/experiments/short-title/`.
 
-Math: use `$$ ... $$` for both inline and display LaTeX.
+Math: keep `math: true` in the front matter and write LaTeX between `$$ ... $$` (inline or on their own lines).
+
+## Where things live
+
+| What | File |
+| --- | --- |
+| About text | `_includes/about.md` |
+| Name, links, photo, site URL | `_config.yml` |
+| Projects on the home page | `_data/projects.yml` |
+| Résumé | `resume.md` |
+| Colours and fonts | `assets/css/style.css` (variables at the top) |
 
 ## Preview locally
 
@@ -17,11 +27,4 @@ bundle install
 bundle exec jekyll serve   # http://127.0.0.1:4000
 ```
 
-## Where things live
-
-- About page (home): `_pages/about.md`. Add a photo by putting it in `assets/img/` and setting `profile.image`.
-- Projects: one file per project in `_projects/`.
-- CV: `_data/cv.yml` (optional PDF via `cv_pdf` in `_pages/cv.md`).
-- Social links: `_data/socials.yml`. Site title and settings: `_config.yml`.
-
-The previous Chirpy version of the site is kept on the `chirpy` branch.
+Older versions of the site are kept on the `chirpy` and `al-folio` branches.
