@@ -1,20 +1,21 @@
 ---
 layout: default
-title: Experiments
+title: blog
 permalink: /experiments/
 ---
-<h1 class="page-title">Experiments</h1>
-<p class="muted lead">One post per experiment: hypothesis, setup, results, plots and code.</p>
-{% assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
-{% for y in years %}
-<h2 class="year">{{ y.name }}</h2>
-<ul class="post-list">
-  {% for post in y.items %}
-  <li>
-    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d" }}</time>
-    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-    {% if post.description %}<p class="desc">{{ post.description }}</p>{% endif %}
-  </li>
+<div class="page">
+  <h1 class="page-title">blog</h1>
+  <p class="muted lead">Experiment logs: hypothesis, setup, results, plots and code.</p>
+  {% assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+  {% for y in years %}
+  <h2 class="year">{{ y.name }}</h2>
+  <ul class="post-list">
+    {% for post in y.items %}
+    <li>
+      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d" }}</time>
+    </li>
+    {% endfor %}
+  </ul>
   {% endfor %}
-</ul>
-{% endfor %}
+</div>

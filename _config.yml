@@ -1,5 +1,6 @@
 title: Bellman Bytes
 author: James
+tagline: machine learning · experiments · notes
 description: >-
   James's portfolio and lab notebook: machine learning projects, experiments, results, plots and code.
 url: "https://james92kj.github.io" # change to https://bellmanbytes.dev once the domain is set up
@@ -42,5 +43,3 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor/
-include:
-  - sw.min.js

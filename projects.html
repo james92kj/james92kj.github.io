@@ -1,0 +1,23 @@
+---
+layout: default
+title: projects
+permalink: /projects/
+---
+<div class="page">
+  <h1 class="page-title">projects</h1>
+  <ul class="projects">
+    {% for p in site.data.projects %}
+    <li>
+      <div class="row">
+        <h2>{% if p.link %}<a href="{{ p.link | relative_url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h2>
+        {% if p.year %}<span class="muted">{{ p.year }}</span>{% endif %}
+      </div>
+      <p>{{ p.summary }}</p>
+      <p class="muted small">
+        {{ p.tags | join: " · " }}
+        {% if p.repo %} · <a href="{{ p.repo }}">code</a>{% endif %}
+      </p>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
