@@ -1,0 +1,80 @@
+{% comment %}
+  The page for one research paper: its notes, then every question and exercise.
+  Used by _layouts/step.html for the reading step of a subject with `view: papers`.
+{% endcomment %}
+{% assign paper_steps = steps | where: "stage", page.stage | sort: "order" %}
+{% assign paper_done = paper_steps | where: "status", "done" %}
+{% assign questions = paper_steps | where: "kind", "question" %}
+{% assign questions_done = questions | where: "status", "done" %}
+{% assign exercises = paper_steps | where: "kind", "exercise" %}
+{% assign exercises_done = exercises | where: "status", "done" %}
+<div class="step-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/roadmap/' | relative_url }}">Roadmap</a> / <a href="{{ subject.url | relative_url }}">{{ subject.title }}</a></nav>
+  <h1>{{ page.stage }}</h1>
+  <div class="tags">
+    <span class="tag {{ status }}">Reading: {% if status == "doing" %}in progress{% else %}{{ status }}{% endif %}</span>
+    <span class="tag paused">{{ paper_done.size }} of {{ paper_steps.size }} steps done</span>
+  </div>
+</div>
+
+<div class="step-body">
+  <div class="paper-main">
+    <div class="notes">
+      {% if body == "" %}
+      <p class="empty" style="margin-top: 16px">No notes yet.</p>
+      {% else %}
+      {{ content }}
+      {% endif %}
+    </div>
+
+    <section>
+      <div class="head">
+        <h2>Questions</h2>
+        <p>{% if questions.size > 0 %}{{ questions_done.size }} of {{ questions.size }} answered{% else %}None yet{% endif %}</p>
+      </div>
+      {% if questions.size == 0 %}<p class="empty">No questions added for this paper yet.</p>{% endif %}
+      <div class="steps">
+        {% for s in questions %}
+        {% assign s_status = s.status | default: "later" %}
+        <a class="node {{ s_status }}" href="{{ s.url | relative_url }}">
+          <span class="mark {{ s_status }}" aria-hidden="true"></span>
+          <span class="node-title">{{ s.title }}</span>
+          {% if s_status == "doing" %}<span class="mono">In progress</span>{% endif %}
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+
+    {% if exercises.size > 0 %}
+    <section>
+      <div class="head">
+        <h2>Exercises</h2>
+        <p>{{ exercises_done.size }} of {{ exercises.size }} done</p>
+      </div>
+      <div class="steps">
+        {% for s in exercises %}
+        {% assign s_status = s.status | default: "later" %}
+        <a class="node {{ s_status }}" href="{{ s.url | relative_url }}">
+          <span class="mark {{ s_status }}" aria-hidden="true"></span>
+          <span class="node-title">{{ s.title }}</span>
+          {% if s_status == "doing" %}<span class="mono">In progress</span>{% endif %}
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </div>
+
+  <aside class="side">
+    {% if page.next_action %}<div class="note"><span class="mono">Next</span>{{ page.next_action }}</div>{% endif %}
+    <div class="box">
+      <h3>Update the notes</h3>
+      <a href="{{ site.edit_base }}{{ page.path }}">Edit on GitHub</a>
+      <small><code>{{ page.path }}</code></small>
+    </div>
+    <div class="box pager">
+      <h3>{{ subject.title }}</h3>
+      <a href="{{ subject.url | relative_url }}">← All papers</a>
+    </div>
+  </aside>
+</div>

@@ -18,7 +18,3 @@ next_action:
 - The questions are paraphrased from my discussion notes, not word for word. The list may not be complete.
 - Exercise themes noted during the reading, exact wording not recovered: Latency equation. Direct target-KV reuse. Context-source ablation. Sequential versus block-parallel drafting. Causal correction / Markov head.
 - One exercise was saved in full: the conventional KV injection baseline. It is the last step in this section.
-
-## Questions to work through
-
-13 questions and 1 exercise, each as its own step in this section.

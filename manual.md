@@ -110,10 +110,12 @@ Copy `roadmap/kaggle.md` to `roadmap/<new-subject>.md`. Change `title`, `subject
 
 ### Add a research paper
 
-Research papers works like any subject, with one section per paper.
+The Research papers page is a list of papers. Click a paper to open its own page. That page holds the notes for the paper, then every question and exercise for it.
 
-1. In `roadmap/research-papers.md`, add the paper's title under `stages:`, in quotes.
-2. Copy `_templates/paper-reading.md` to `_roadmap/research-papers/<short-name>-read.md`. Fill in the title, the section name and the link to the paper.
+1. In `roadmap/research-papers.md`, add the paper's title under `stages:`, in quotes. This puts the paper in the list.
+2. Copy `_templates/paper-reading.md` to `_roadmap/research-papers/<short-name>-read.md`. Fill in the title, the section name and the link to the paper. This file is the paper's page.
+
+To add notes for a paper, open its page, press **Edit on GitHub** and write under `## Notes`.
 
 ```yaml
 stages:
@@ -124,7 +126,7 @@ stages:
 
 Copy `_templates/paper-question.md` to `_roadmap/research-papers/<short-name>-q1.md`, then `-q2`, `-q3` and so on. Set `stage` to the paper's section name, and `order` to 2 for the first question, 3 for the next.
 
-Each question gets its own page, so you can open the next unanswered one, work on it, and keep the answer with it. Set `status: doing` on the question you're working on, and its card on the roadmap page will take you straight back to it.
+The question shows up on the paper's page by itself. Each question gets its own page, so you can open the next unanswered one, work on it, and keep the answer with it. For an exercise, name the file `<short-name>-ex1.md` and set `kind: exercise`; it is listed under Exercises on the paper's page. Set `status: doing` on the question you're working on, and its card on the roadmap page will take you straight back to it.
 
 ### Discuss an article
 

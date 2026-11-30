@@ -4,6 +4,7 @@ title: Research papers
 subject: research-papers      # steps in _roadmap/research-papers/ point here
 order: 6                # position in the list of roadmaps
 current: true           # true shows it under "current tracks"
+view: papers            # the page lists the papers; each paper opens its own page
 permalink: /roadmap/research-papers/
 # One section per paper: add each paper's title here, in quotes.
 stages:
@@ -16,4 +17,4 @@ stages:
   - "DSpark: Confidence-Scheduled Speculative Decoding with Semi-Autoregressive Generation"
 ---
 
-Each paper is a section. Its first step is reading the paper, and each question you add becomes a step after it, so you can open the next unanswered question and keep its answer with it. See [Add a research paper](/manual/#add-a-research-paper) in the manual.
+Open a paper to see its notes and all its questions. Each question has its own page, where its answer is kept. See [Add a research paper](/manual/#add-a-research-paper) in the manual.

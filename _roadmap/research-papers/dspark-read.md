@@ -18,7 +18,3 @@ next_action: "Finish the introduction."
 - Discussed on 13 and 14 October 2026.
 - The questions are paraphrased from my discussion notes, not word for word. The list may not be complete.
 - The introduction was not finished. The whole paper has not been read yet.
-
-## Questions to work through
-
-9 questions and 1 exercise, each as its own step in this section.

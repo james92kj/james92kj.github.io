@@ -26,6 +26,25 @@ layout: default
     {% if page.stages.size == 0 %}
     <p class="empty">Nothing added to this subject yet.</p>
     {% endif %}
+    {% if page.view == "papers" and page.stages.size > 0 %}
+    <div class="list">
+      {% for stage in page.stages %}
+      {% assign stage_steps = steps | where: "stage", stage | sort: "order" %}
+      {% assign stage_done = stage_steps | where: "status", "done" %}
+      {% assign stage_doing = stage_steps | where: "status", "doing" | first %}
+      {% assign paper = stage_steps | where: "kind", "reading" | first %}
+      {% assign n_questions = stage_steps | where: "kind", "question" | size %}
+      {% assign n_exercises = stage_steps | where: "kind", "exercise" | size %}
+      <div class="item">
+        <span class="what">
+          {% if paper %}<a class="strong paper-link" href="{{ paper.url | relative_url }}">{{ stage }}</a>{% else %}<span class="strong">{{ stage }}</span>{% endif %}
+          <small>{{ n_questions }} {% if n_questions == 1 %}question{% else %}questions{% endif %}{% if n_exercises > 0 %} · {{ n_exercises }} {% if n_exercises == 1 %}exercise{% else %}exercises{% endif %}{% endif %} · {{ stage_done.size }} of {{ stage_steps.size }} steps done{% if stage_doing %} · In progress{% endif %}</small>
+        </span>
+        {% if paper %}<a href="{{ paper.url | relative_url }}">Open</a>{% else %}<small class="muted">No reading step yet</small>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
     <div>
       {% for stage in page.stages %}
       {% assign stage_steps = steps | where: "stage", stage | sort: "order" %}
@@ -48,6 +67,7 @@ layout: default
       </div>
       {% endfor %}
     </div>
-    {{ content }}
+    {% endif %}
+    <div class="about">{{ content }}</div>
   </section>
 </div>

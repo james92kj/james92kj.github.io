@@ -20,8 +20,13 @@ layout: default
 {% endfor %}
 {% assign status = page.status | default: "later" %}
 {% assign body = content | strip %}
+{% assign paper = nil %}
+{% if subject.view == "papers" %}{% assign paper = steps | where: "stage", page.stage | where: "kind", "reading" | first %}{% endif %}
+{% if paper and paper.url == page.url %}
+{% include paper-page.html %}
+{% else %}
 <div class="step-head">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/roadmap/' | relative_url }}">Roadmap</a> / <a href="{{ subject.url | relative_url }}">{{ subject.title }}</a> / {{ page.stage }}</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/roadmap/' | relative_url }}">Roadmap</a> / <a href="{{ subject.url | relative_url }}">{{ subject.title }}</a> / {% if paper %}<a href="{{ paper.url | relative_url }}">{{ page.stage }}</a>{% else %}{{ page.stage }}{% endif %}</nav>
   <h1>{{ page.title }}</h1>
   <div class="tags">
     <span class="tag {{ status }}">{% if status == "doing" %}In progress{% else %}{{ status | capitalize }}{% endif %}</span>
@@ -53,6 +58,7 @@ layout: default
     {% endif %}
     <div class="box pager">
       <h3>{{ page.stage }}</h3>
+      {% if paper %}<a href="{{ paper.url | relative_url }}">↑ Notes and all questions</a>{% endif %}
       {% if prev_step %}<a href="{{ prev_step.url | relative_url }}">← {{ prev_step.title }}</a>{% endif %}
       {% if next_step %}<a href="{{ next_step.url | relative_url }}">{{ next_step.title }} →</a>{% endif %}
     </div>
@@ -63,3 +69,4 @@ layout: default
     </div>
   </aside>
 </div>
+{% endif %}

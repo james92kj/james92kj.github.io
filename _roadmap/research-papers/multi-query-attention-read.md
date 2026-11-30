@@ -20,7 +20,3 @@ next_action:
 - The paper has three result tables and six pseudocode blocks, and no figures. The drawing exercises ask me to draw the design myself.
 - The 80 MB and 10 MB figures from the discussion were examples, not numbers from the paper. Exercise 5 gives its own assumptions.
 - No experiments have been run for the workbook yet.
-
-## Questions to work through
-
-8 questions and 20 exercises, each as its own step in this section.

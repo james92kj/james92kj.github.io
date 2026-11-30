@@ -139,6 +139,15 @@ section { display: flex; flex-direction: column; gap: 16px; }
 .mark.doing::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
 .mark.later { border: 1.5px dashed var(--wire); }
 
+/* Research papers: the list of papers, and one paper's page */
+.item .what .paper-link { color: var(--ink); text-decoration: none; }
+.item .what .paper-link:hover { text-decoration: underline; }
+.about { font-size: 14px; color: var(--text2); }
+.about:empty { display: none; }
+.paper-main { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 32px; }
+.paper-main .notes { flex: none; }
+.paper-main .steps { max-width: none; }
+
 /* Step page */
 .crumbs { font-size: 14px; color: var(--text2); }
 .step-head { display: flex; flex-direction: column; gap: 10px; }

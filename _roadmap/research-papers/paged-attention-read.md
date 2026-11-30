@@ -17,7 +17,3 @@ next_action:
 
 - The questions are paraphrased from my discussion notes, not word for word. The list may not be complete.
 - Some exercises were marked during the reading. Their exact wording was not recovered, so none are listed.
-
-## Questions to work through
-
-13 questions, each as its own step in this section.

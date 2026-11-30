@@ -17,7 +17,3 @@ next_action:
 
 - The questions are paraphrased from my discussion notes, not word for word. The list may not be complete.
 - Three exercises were noted during the reading. They are the last steps in this section.
-
-## Questions to work through
-
-6 questions and 3 exercises, each as its own step in this section.

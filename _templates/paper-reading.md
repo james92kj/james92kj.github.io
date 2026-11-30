@@ -1,5 +1,6 @@
 ---
 # Copy to _roadmap/research-papers/<short-name>-read.md. One per paper.
+# This file is the paper's own page: its notes, with the questions listed below them.
 # First add the paper's title under `stages:` in roadmap/research-papers.md.
 title: "Read: <paper title>"
 subject: research-papers
@@ -18,6 +19,4 @@ next_action:
 
 ## Notes
 
-## Questions to work through
-
-Each question is its own step: copy `_templates/paper-question.md`.
+What I learned from the paper and from discussing it, in my own words.
