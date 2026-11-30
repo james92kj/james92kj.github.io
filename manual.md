@@ -108,6 +108,24 @@ stages:
 
 Copy `roadmap/kaggle.md` to `roadmap/<new-subject>.md`. Change `title`, `subject`, `order`, `permalink` and `stages`. Its steps then go in `_roadmap/<new-subject>/`.
 
+### Add a research paper
+
+Research papers works like any subject, with one section per paper.
+
+1. In `roadmap/research-papers.md`, add the paper's title under `stages:`, in quotes.
+2. Copy `_templates/paper-reading.md` to `_roadmap/research-papers/<short-name>-read.md`. Fill in the title, the section name and the link to the paper.
+
+```yaml
+stages:
+  - "Attention Is All You Need"
+```
+
+### Add a question to a paper
+
+Copy `_templates/paper-question.md` to `_roadmap/research-papers/<short-name>-q1.md`, then `-q2`, `-q3` and so on. Set `stage` to the paper's section name, and `order` to 2 for the first question, 3 for the next.
+
+Each question gets its own page, so you can open the next unanswered one, work on it, and keep the answer with it. Set `status: doing` on the question you're working on, and its card on the roadmap page will take you straight back to it.
+
 ### Pause or resume a subject
 
 In the subject's file, set `current: false` to take its card off Current tracks. It stays under All roadmaps. Set `current: true` to bring it back.
@@ -163,7 +181,7 @@ Add `math: true` to the step's fields and write LaTeX between double dollar sign
 | `subject` | A subject's id | Which roadmap the step belongs to |
 | `stage` | A section name | Which section it sits in |
 | `order` | A number | Its position inside the section |
-| `kind` | `reading`, `exercise`, `experiment`, `contribution` | The label on the step and in Pending |
+| `kind` | `reading`, `exercise`, `question`, `experiment`, `contribution` | The label on the step and in Pending |
 | `status` | `later`, `doing`, `done` | The mark on the roadmap; `doing` also puts it in Pending |
 | `next_action` | One line | The blue Next note |
 | `owes` | A list of `kind`, `title`, `done` | Outputs still owed from this step |
