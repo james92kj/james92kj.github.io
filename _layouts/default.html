@@ -7,7 +7,7 @@
   {% feed_meta %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f3f0e8'/><text x='16' y='23' font-family='Georgia,serif' font-style='italic' font-size='20' text-anchor='middle' fill='%231c1b19'>b</text></svg>">
   {% if page.math %}
@@ -17,27 +17,19 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
   {% endif %}
 </head>
-<body class="{% if page.layout == 'home' %}is-home{% endif %}">
+<body>
   {% assign path = page.url %}
-  <header class="site-header">
-    <nav class="nav" aria-label="Main">
-      <a href="{{ '/roadmap/' | relative_url }}" {% if path contains '/roadmap/' %}class="active" aria-current="page"{% endif %}>roadmap</a>
-      <a href="{{ '/experiments/' | relative_url }}" {% if path contains '/experiments/' %}class="active" aria-current="page"{% endif %}>blog</a>
+  <header class="top">
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title | downcase }}/</a>
+    <nav id="nav" aria-label="Main">
+      <a href="{{ '/roadmap/' | relative_url }}" {% unless path contains '/experiments/' %}class="on" aria-current="page"{% endunless %}>Roadmap</a>
+      <a href="{{ '/experiments/' | relative_url }}" {% if path contains '/experiments/' %}class="on" aria-current="page"{% endif %}>Blog</a>
     </nav>
   </header>
 
-  <main class="site-main">
+  <main>
     {{ content }}
   </main>
-
-  <footer class="site-footer">
-    <ul class="social">
-      {% for l in site.links %}
-      <li><a href="{{ l.url }}" rel="me noopener" aria-label="{{ l.name }}" title="{{ l.name }}">{% include icon.html name=l.icon %}</a></li>
-      {% endfor %}
-      <li><a href="{{ '/feed.xml' | relative_url }}" aria-label="RSS feed" title="RSS">{% include icon.html name="rss" %}</a></li>
-    </ul>
-  </footer>
   <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
 </body>
 </html>

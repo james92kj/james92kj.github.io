@@ -3,19 +3,25 @@ layout: default
 title: blog
 permalink: /experiments/
 ---
-<div class="page">
-  <h1 class="page-title">blog</h1>
-  <p class="muted lead">Experiment logs: hypothesis, setup, results, plots and code.</p>
-  {% assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
-  {% for y in years %}
-  <h2 class="year">{{ y.name }}</h2>
-  <ul class="post-list">
-    {% for post in y.items %}
-    <li>
-      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d" }}</time>
-    </li>
+<section>
+  <div class="head">
+    <h1>Blog</h1>
+    <p>Experiment logs: hypothesis, setup, results, plots and code · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></p>
+  </div>
+  {% if site.posts.size > 0 %}
+  <div class="list">
+    {% for post in site.posts %}
+    <div class="item">
+      <span class="kind mono muted"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time></span>
+      <span class="what">
+        <span class="strong">{{ post.title }}</span>
+        {% if post.description %}<small>{{ post.description }}</small>{% endif %}
+      </span>
+      <a href="{{ post.url | relative_url }}">Read</a>
+    </div>
     {% endfor %}
-  </ul>
-  {% endfor %}
-</div>
+  </div>
+  {% else %}
+  <p class="empty">No posts yet.</p>
+  {% endif %}
+</section>

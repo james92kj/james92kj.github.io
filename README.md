@@ -26,8 +26,8 @@ The roadmap at `/roadmap/` is built from one Markdown file per step.
 | Front page and `/roadmap/` overview | `_includes/roadmap-overview.html` |
 | Roadmap subjects and steps | `roadmap/<subject>.md`, `_roadmap/<subject>/` |
 | Name, links, site URL | `_config.yml` |
-| Blog colours and fonts | `assets/css/style.css` (variables at the top) |
-| Roadmap colours and fonts | `assets/css/roadmap.css` (variables at the top) |
+| Menu and page shell, shared by every page | `_layouts/default.html` |
+| Colours and fonts | `assets/css/style.css` (variables at the top) |
 
 ## Preview locally
 

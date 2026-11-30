@@ -1,5 +1,5 @@
 ---
-layout: roadmap
+layout: default
 ---
 {% assign subjects = site.pages | where_exp: "p", "p.layout == 'subject'" | sort: "order" %}
 {% assign steps = site.roadmap | where: "subject", page.subject %}
