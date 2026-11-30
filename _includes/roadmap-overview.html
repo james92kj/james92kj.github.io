@@ -4,7 +4,7 @@
 <section>
   <div class="head">
     <h1>Current tracks</h1>
-    <p>{{ tracks.size }} {% if tracks.size == 1 %}subject{% else %}subjects{% endif %} chosen to work on now · sample content for now</p>
+    <p>{{ tracks.size }} {% if tracks.size == 1 %}subject{% else %}subjects{% endif %} chosen to work on now</p>
   </div>
   <div class="cards">
     {% for subject in tracks %}
@@ -22,20 +22,20 @@
       {% endfor %}
     {% endunless %}
     <article class="card">
-      <div class="row"><h2>{{ subject.title }}</h2><span class="mono muted">{{ done.size }} of {{ steps.size }} done</span></div>
+      <div class="row"><h2>{{ subject.title }}</h2><span class="mono muted">{% if steps.size > 0 %}{{ done.size }} of {{ steps.size }} done{% else %}no steps yet{% endif %}</span></div>
       <div class="bar"><span style="width: {{ pct }}%"></span></div>
       {% if resume %}
       <div>
-        <div class="mono muted">Left off at</div>
+        <div class="mono muted">{% if resume.status == "doing" %}Left off at{% else %}Up next{% endif %}</div>
         <div class="strong">{{ resume.stage }} › {{ resume.title }}</div>
       </div>
       {% if resume.next_action %}<div class="note"><span class="mono">Next</span>{{ resume.next_action }}</div>{% endif %}
       <div class="actions">
-        <a class="btn primary" href="{{ resume.url | relative_url }}">Continue</a>
+        <a class="btn primary" href="{{ resume.url | relative_url }}">{% if resume.status == "doing" %}Continue{% else %}Start{% endif %}</a>
         <a class="btn" href="{{ subject.url | relative_url }}">View roadmap</a>
       </div>
       {% else %}
-      <p class="muted">Every step is done.</p>
+      <p class="muted">{% if steps.size > 0 %}Every step is done.{% else %}Nothing added to this subject yet.{% endif %}</p>
       <div class="actions"><a class="btn" href="{{ subject.url | relative_url }}">View roadmap</a></div>
       {% endif %}
     </article>
@@ -91,7 +91,7 @@
     {% if subject.current %}{% assign state = "Current" %}{% elsif done.size > 0 or doing.size > 0 %}{% assign state = "Paused" %}{% else %}{% assign state = "Later" %}{% endif %}
     <div class="item">
       <span class="kind"><span class="tag {{ state | downcase }}">{{ state }}</span></span>
-      <span class="what"><span class="strong">{{ subject.title }}</span><small>{{ done.size }} of {{ steps.size }} steps done</small></span>
+      <span class="what"><span class="strong">{{ subject.title }}</span><small>{% if steps.size > 0 %}{{ done.size }} of {{ steps.size }} steps done{% else %}No steps yet{% endif %}</small></span>
       <a href="{{ subject.url | relative_url }}">View roadmap</a>
     </div>
     {% endfor %}

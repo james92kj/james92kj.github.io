@@ -1,8 +1,8 @@
 ---
 # Copy this file to _roadmap/<subject>/<short-name>.md and fill it in.
 title: "Exercise: <what you'll work out>"
-subject: inference        # must match `subject:` in roadmap/<subject>.md
-stage: KV cache           # must match one of that subject's stages
+subject: kaggle           # must match `subject:` in roadmap/<subject>.md
+stage: "<stage name>"     # must match one of that subject's stages
 order: 1                  # position inside the stage
 kind: exercise            # reading | exercise | experiment | contribution
 status: later             # later | doing | done

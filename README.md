@@ -17,7 +17,7 @@ The roadmap at `/roadmap/` is built from one Markdown file per step.
 - **Add a step:** copy `_templates/roadmap-step.md` to `_roadmap/<subject>/<short-name>.md` and fill it in.
 - **Move a step along:** change `status:` in its file to `later`, `doing` or `done`, and update `next_action:` before you stop.
 - **Keep an article or résumé bullet visible:** list it under `owes:` with `done: false`. It stays in "pending" until you set `done: true`.
-- **Add a subject:** copy `roadmap/inference.md`, change `title`, `subject`, `permalink` and `stages`, then add steps in `_roadmap/<subject>/`.
+- **Add a subject:** copy `roadmap/kaggle.md`, change `title`, `subject`, `permalink` and `stages`, then add steps in `_roadmap/<subject>/`.
 
 ## Where things live
 

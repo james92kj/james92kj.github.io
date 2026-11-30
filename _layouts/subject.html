@@ -21,16 +21,20 @@ layout: default
   <section class="map">
     <div class="head">
       <h1>{{ page.title }}</h1>
-      <p>{{ done.size }} of {{ steps.size }} steps done</p>
+      <p>{% if steps.size > 0 %}{{ done.size }} of {{ steps.size }} steps done{% else %}No steps yet{% endif %}</p>
     </div>
+    {% if page.stages.size == 0 %}
+    <p class="empty">Nothing added to this subject yet.</p>
+    {% endif %}
     <div>
       {% for stage in page.stages %}
       {% assign stage_steps = steps | where: "stage", stage | sort: "order" %}
       {% assign stage_done = stage_steps | where: "status", "done" %}
       <div class="stage">
         <span class="num">{{ forloop.index }}</span>
-        <div class="stage-name">{{ stage }} <span class="mono muted">{{ stage_done.size }} of {{ stage_steps.size }} done</span></div>
+        <div class="stage-name">{{ stage }} {% if stage_steps.size > 0 %}<span class="mono muted">{{ stage_done.size }} of {{ stage_steps.size }} done</span>{% endif %}</div>
         <div class="steps">
+          {% if stage_steps.size == 0 %}<p class="empty">No steps yet.</p>{% endif %}
           {% for s in stage_steps %}
           {% assign status = s.status | default: "later" %}
           <a class="node {{ status }}" href="{{ s.url | relative_url }}">
