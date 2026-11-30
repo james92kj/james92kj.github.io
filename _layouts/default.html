@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% seo %}
   {% feed_meta %}
+  {% if page.url contains '/roadmap/' or page.url == '/manual/' %}<meta name="robots" content="noindex">{% endif %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -22,8 +23,7 @@
   <header class="top">
     <a class="brand" href="{{ '/' | relative_url }}">{{ site.title | downcase }}/</a>
     <nav id="nav" aria-label="Main">
-      <a href="{{ '/roadmap/' | relative_url }}" {% unless path contains '/experiments/' %}class="on" aria-current="page"{% endunless %}>Roadmap</a>
-      <a href="{{ '/experiments/' | relative_url }}" {% if path contains '/experiments/' %}class="on" aria-current="page"{% endif %}>Blog</a>
+      <a href="{{ '/experiments/' | relative_url }}" {% if path contains '/experiments/' or path == '/' %}class="on" aria-current="page"{% endif %}>Blog</a>
     </nav>
   </header>
 

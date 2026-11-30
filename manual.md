@@ -13,7 +13,9 @@ The roadmap has three levels.
 - A **section** is a part of a subject. Sections appear in the order you list them.
 - A **step** is one thing to do: a reading, an exercise, an experiment or a work contribution. Each step is its own page, and that page holds everything for it: the question, the material, your attempts and the final solution.
 
-Everything on the site is drawn from the steps. You never edit the front page directly.
+Everything on the roadmap is drawn from the steps. You never edit the roadmap page directly.
+
+The roadmap isn't linked from the menu or the front page, which show only the blog. Open it by typing its address: `james92kj.github.io/roadmap/`. Bookmark it. Search engines are asked not to list it, but anyone who has the address can still open it.
 
 | What you see | Where it comes from |
 | --- | --- |
@@ -26,7 +28,7 @@ Everything on the site is drawn from the steps. You never edit the front page di
 
 ## Each time you sit down
 
-1. Open the front page and pick a card.
+1. Open `james92kj.github.io/roadmap/` and pick a card.
 2. Press **Continue** (or **Start**). You land on the exact step.
 3. Read the Next note and your "Where I stopped" lines, then work.
 4. Before you stop, update the step. The next section says how.
@@ -185,6 +187,7 @@ Add `math: true` to the step's fields and write LaTeX between double dollar sign
 | Blog posts | `_posts/` |
 | Starter files to copy | `_templates/` |
 | This manual | `manual.md` |
-| Front page content | `_includes/roadmap-overview.html` |
+| Roadmap page content | `_includes/roadmap-overview.html` |
+| Front page and blog list | `_includes/post-list.html` |
 | Menu and page shell | `_layouts/default.html` |
 | Colours and fonts | `assets/css/style.css` |
