@@ -21,11 +21,8 @@
   {% assign path = page.url %}
   <header class="site-header">
     <nav class="nav" aria-label="Main">
-      <a href="{{ '/' | relative_url }}" {% if path == '/' %}class="active" aria-current="page"{% endif %}>home</a>
-      <a href="{{ '/about/' | relative_url }}" {% if path == '/about/' %}class="active" aria-current="page"{% endif %}>about</a>
-      <a href="{{ '/experiments/' | relative_url }}" {% if path contains '/experiments/' %}class="active" aria-current="page"{% endif %}>blog</a>
-      <a href="{{ '/projects/' | relative_url }}" {% if path == '/projects/' %}class="active" aria-current="page"{% endif %}>projects</a>
       <a href="{{ '/roadmap/' | relative_url }}" {% if path contains '/roadmap/' %}class="active" aria-current="page"{% endif %}>roadmap</a>
+      <a href="{{ '/experiments/' | relative_url }}" {% if path contains '/experiments/' %}class="active" aria-current="page"{% endif %}>blog</a>
     </nav>
   </header>
 

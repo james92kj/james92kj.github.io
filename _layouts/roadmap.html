@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/roadmap.css' | relative_url }}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f3f0e8'/><text x='16' y='23' font-family='Georgia,serif' font-style='italic' font-size='20' text-anchor='middle' fill='%231c1b19'>b</text></svg>">
+  {% if page.math %}
+  <script>
+    window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+  {% endif %}
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="{{ '/roadmap/' | relative_url }}">roadmap/</a>
+    <nav id="nav" aria-label="Main">
+      <a href="{{ '/roadmap/' | relative_url }}" class="on" aria-current="page">Roadmap</a>
+      <a href="{{ '/experiments/' | relative_url }}">Blog</a>
+    </nav>
+  </header>
+
+  <main>
+    {{ content }}
+  </main>
+  <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+</body>
+</html>

@@ -34,6 +34,8 @@ kramdown:
 permalink: /experiments/:title/
 
 # Roadmap: one Markdown file per step in _roadmap/<subject>/.
+# edit_base is where each step's "Edit on GitHub" link points.
+edit_base: https://github.com/james92kj/james92kj.github.io/edit/main/
 collections:
   roadmap:
     output: true

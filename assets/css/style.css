@@ -97,21 +97,6 @@ a:hover { text-decoration-color: currentColor; }
 .highlight .c, .highlight .c1, .highlight .cm { color: var(--muted); font-style: italic; }
 .highlight .k, .highlight .kn, .highlight .ow { font-weight: 600; }
 
-/* Roadmap */
-.state { color: var(--muted); font-size: .85em; font-style: italic; text-align: right; }
-.steps .mark { display: inline-block; width: .62em; height: .62em; border-radius: 50%; border: 1.5px solid var(--muted); margin-right: .75em; }
-.steps .is-done .mark { background: var(--text); border-color: var(--text); }
-.steps .is-doing .mark { border-color: var(--text); background: radial-gradient(circle, var(--text) 38%, transparent 44%); }
-.steps .is-doing a { font-weight: 600; }
-.steps .is-later .mark { border-style: dashed; }
-.steps .is-later a { color: var(--muted); }
-.next { border-left: 2px solid var(--text); padding-left: 1rem; margin: 0 0 .8rem; }
-.next + .prose { margin-top: 2.2rem; }
-.step-nav { display: flex; justify-content: space-between; gap: 1.5rem; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .9em; }
-.step-nav span:last-child { text-align: right; }
-.prose .task-list { list-style: none; padding-left: 0; }
-.prose .task-list-item-checkbox { margin-right: .6em; }
-
 @media (max-width: 640px) {
   body { font-size: 18px; }
   .nav { gap: 0 .2rem; padding-top: 1.1rem; }

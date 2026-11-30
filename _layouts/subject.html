@@ -1,26 +1,49 @@
 ---
-layout: default
+layout: roadmap
 ---
+{% assign subjects = site.pages | where_exp: "p", "p.layout == 'subject'" | sort: "order" %}
 {% assign steps = site.roadmap | where: "subject", page.subject %}
 {% assign done = steps | where: "status", "done" %}
-<div class="page">
-  <p class="meta"><a href="{{ '/roadmap/' | relative_url }}">roadmap</a></p>
-  <h1 class="page-title">{{ page.title }}</h1>
-  <p class="muted lead">{{ done.size }} of {{ steps.size }} steps done</p>
-  {% for stage in page.stages %}
-  {% assign stage_steps = steps | where: "stage", stage | sort: "order" %}
-  <h2 class="year">{{ forloop.index }}. {{ stage }}</h2>
-  <ul class="post-list steps">
-    {% for s in stage_steps %}
-    {% assign status = s.status | default: "later" %}
-    <li class="is-{{ status }}">
-      <a href="{{ s.url | relative_url }}"><span class="mark" aria-hidden="true"></span>{{ s.title }}</a>
-      <span class="state">{% if status == "doing" %}in progress{% else %}{{ status }}{% endif %}{% for o in s.owes %}{% unless o.done %} · {{ o.kind }} owed{% endunless %}{% endfor %}</span>
-    </li>
+<div class="split">
+  <aside class="menu">
+    <span class="mono muted">Subjects</span>
+    {% for subject in subjects %}
+    {% assign s_steps = site.roadmap | where: "subject", subject.subject %}
+    {% assign s_done = s_steps | where: "status", "done" %}
+    {% assign s_doing = s_steps | where: "status", "doing" %}
+    {% if subject.current %}{% assign state = "Current" %}{% elsif s_done.size > 0 or s_doing.size > 0 %}{% assign state = "Paused" %}{% else %}{% assign state = "Later" %}{% endif %}
+    <a href="{{ subject.url | relative_url }}" {% if subject.subject == page.subject %}class="on" aria-current="page"{% endif %}>
+      <span>{{ subject.title }}</span><span class="tag {{ state | downcase }}">{{ state }}</span>
+    </a>
     {% endfor %}
-  </ul>
-  {% endfor %}
-  <div class="prose">
+  </aside>
+
+  <section class="map">
+    <div class="head">
+      <h1>{{ page.title }}</h1>
+      <p>{{ done.size }} of {{ steps.size }} steps done</p>
+    </div>
+    <div>
+      {% for stage in page.stages %}
+      {% assign stage_steps = steps | where: "stage", stage | sort: "order" %}
+      {% assign stage_done = stage_steps | where: "status", "done" %}
+      <div class="stage">
+        <span class="num">{{ forloop.index }}</span>
+        <div class="stage-name">{{ stage }} <span class="mono muted">{{ stage_done.size }} of {{ stage_steps.size }} done</span></div>
+        <div class="steps">
+          {% for s in stage_steps %}
+          {% assign status = s.status | default: "later" %}
+          <a class="node {{ status }}" href="{{ s.url | relative_url }}">
+            <span class="mark {{ status }}" aria-hidden="true"></span>
+            <span class="node-title">{{ s.title }}</span>
+            {% for o in s.owes %}{% unless o.done %}<span class="tag owed">{{ o.kind | capitalize }} pending</span>{% endunless %}{% endfor %}
+            {% if status == "doing" %}<span class="mono">In progress</span>{% endif %}
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
     {{ content }}
-  </div>
+  </section>
 </div>

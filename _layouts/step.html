@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: roadmap
 ---
 {% assign subject = site.pages | where_exp: "p", "p.layout == 'subject'" | where: "subject", page.subject | first %}
 {% assign steps = site.roadmap | where: "subject", page.subject %}
@@ -20,23 +20,46 @@ layout: default
 {% endfor %}
 {% assign status = page.status | default: "later" %}
 {% assign body = content | strip %}
-<article class="page post">
-  <p class="meta"><a href="{{ '/roadmap/' | relative_url }}">roadmap</a> · <a href="{{ subject.url | relative_url }}">{{ subject.title }}</a> · {{ page.stage }}</p>
-  <h1 class="post-title">{{ page.title }}</h1>
-  <p class="tags">{% if page.kind %}{{ page.kind }} · {% endif %}{% if status == "doing" %}in progress{% else %}{{ status }}{% endif %}</p>
-  {% if page.next_action %}<p class="next"><span class="muted">Next:</span> {{ page.next_action }}</p>{% endif %}
-  {% for o in page.owes %}
-  <p class="next"><span class="muted">{{ o.kind | capitalize }} {% if o.done %}done{% else %}still owed{% endif %}:</span> {{ o.title }}</p>
-  {% endfor %}
-  <div class="prose">
+<div class="step-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/roadmap/' | relative_url }}">Roadmap</a> / <a href="{{ subject.url | relative_url }}">{{ subject.title }}</a> / {{ page.stage }}</nav>
+  <h1>{{ page.title }}</h1>
+  <div class="tags">
+    <span class="tag {{ status }}">{% if status == "doing" %}In progress{% else %}{{ status | capitalize }}{% endif %}</span>
+    {% if page.kind %}<span class="tag paused">{{ page.kind | capitalize }}</span>{% endif %}
+  </div>
+</div>
+
+<div class="step-body">
+  <div class="notes">
     {% if body == "" %}
-    <p class="muted">No notes yet.</p>
+    <p class="empty" style="margin-top: 16px">No notes yet.</p>
     {% else %}
     {{ content }}
     {% endif %}
   </div>
-  <nav class="step-nav" aria-label="Steps">
-    <span>{% if prev_step %}<a href="{{ prev_step.url | relative_url }}">← {{ prev_step.title }}</a>{% endif %}</span>
-    <span>{% if next_step %}<a href="{{ next_step.url | relative_url }}">{{ next_step.title }} →</a>{% endif %}</span>
-  </nav>
-</article>
+
+  <aside class="side">
+    {% if page.next_action %}<div class="note"><span class="mono">Next</span>{{ page.next_action }}</div>{% endif %}
+    {% if page.owes %}
+    <div class="box">
+      <h3>Owed from this step</h3>
+      {% for o in page.owes %}
+      <div class="owe">
+        <span class="tag {% if o.done %}done{% else %}owed{% endif %}">{{ o.kind | capitalize }} {% if o.done %}done{% else %}pending{% endif %}</span>
+        <span class="strong">{{ o.title }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <div class="box pager">
+      <h3>{{ page.stage }}</h3>
+      {% if prev_step %}<a href="{{ prev_step.url | relative_url }}">← {{ prev_step.title }}</a>{% endif %}
+      {% if next_step %}<a href="{{ next_step.url | relative_url }}">{{ next_step.title }} →</a>{% endif %}
+    </div>
+    <div class="box">
+      <h3>Update this step</h3>
+      <a href="{{ site.edit_base }}{{ page.path }}">Edit on GitHub</a>
+      <small><code>{{ page.path }}</code></small>
+    </div>
+  </aside>
+</div>
