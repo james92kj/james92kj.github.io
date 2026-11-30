@@ -1,0 +1,26 @@
+---
+layout: default
+---
+{% assign steps = site.roadmap | where: "subject", page.subject %}
+{% assign done = steps | where: "status", "done" %}
+<div class="page">
+  <p class="meta"><a href="{{ '/roadmap/' | relative_url }}">roadmap</a></p>
+  <h1 class="page-title">{{ page.title }}</h1>
+  <p class="muted lead">{{ done.size }} of {{ steps.size }} steps done</p>
+  {% for stage in page.stages %}
+  {% assign stage_steps = steps | where: "stage", stage | sort: "order" %}
+  <h2 class="year">{{ forloop.index }}. {{ stage }}</h2>
+  <ul class="post-list steps">
+    {% for s in stage_steps %}
+    {% assign status = s.status | default: "later" %}
+    <li class="is-{{ status }}">
+      <a href="{{ s.url | relative_url }}"><span class="mark" aria-hidden="true"></span>{{ s.title }}</a>
+      <span class="state">{% if status == "doing" %}in progress{% else %}{{ status }}{% endif %}{% for o in s.owes %}{% unless o.done %} · {{ o.kind }} owed{% endunless %}{% endfor %}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+  <div class="prose">
+    {{ content }}
+  </div>
+</div>

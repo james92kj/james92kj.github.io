@@ -33,6 +33,19 @@ kramdown:
 
 permalink: /experiments/:title/
 
+# Roadmap: one Markdown file per step in _roadmap/<subject>/.
+collections:
+  roadmap:
+    output: true
+    permalink: /roadmap/:path/
+
+defaults:
+  - scope:
+      path: ""
+      type: roadmap
+    values:
+      layout: step
+
 plugins:
   - jekyll-feed
   - jekyll-seo-tag

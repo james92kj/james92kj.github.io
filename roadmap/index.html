@@ -1,0 +1,69 @@
+---
+layout: default
+title: roadmap
+permalink: /roadmap/
+---
+{% assign subjects = site.pages | where_exp: "p", "p.layout == 'subject'" | sort: "order" %}
+<div class="page">
+  <h1 class="page-title">roadmap</h1>
+  <p class="muted lead">What I'm learning, where I stopped, and what I still owe. Sample content for now.</p>
+
+  <h2 class="year">current tracks</h2>
+  <ul class="projects">
+    {% for subject in subjects %}{% if subject.current %}
+    {% assign steps = site.roadmap | where: "subject", subject.subject %}
+    {% assign done = steps | where: "status", "done" %}
+    {% assign resume = steps | where: "status", "doing" | first %}
+    {% unless resume %}
+      {% for stage in subject.stages %}
+        {% assign stage_steps = steps | where: "stage", stage | sort: "order" %}
+        {% for s in stage_steps %}
+          {% unless resume %}{% unless s.status == "done" %}{% assign resume = s %}{% endunless %}{% endunless %}
+        {% endfor %}
+      {% endfor %}
+    {% endunless %}
+    <li>
+      <div class="row">
+        <h2><a href="{{ subject.url | relative_url }}">{{ subject.title }}</a></h2>
+        <span class="muted">{{ done.size }} of {{ steps.size }} done</span>
+      </div>
+      {% if resume %}
+      <p>Left off at <a href="{{ resume.url | relative_url }}">{{ resume.stage }} › {{ resume.title }}</a></p>
+      {% if resume.next_action %}<p class="muted small">Next: {{ resume.next_action }}</p>{% endif %}
+      {% else %}
+      <p class="muted">Every step is done.</p>
+      {% endif %}
+    </li>
+    {% endif %}{% endfor %}
+  </ul>
+
+  <h2 class="year">pending</h2>
+  <ul class="post-list">
+    {% for s in site.roadmap %}
+    {% if s.status == "doing" %}
+    <li>
+      <a href="{{ s.url | relative_url }}">{{ s.title }}</a>
+      <span class="state">{{ s.kind | default: "step" }} · in progress</span>
+    </li>
+    {% endif %}
+    {% for o in s.owes %}{% unless o.done %}
+    <li>
+      <a href="{{ s.url | relative_url }}">{{ o.title }}</a>
+      <span class="state">{{ o.kind }} · not written</span>
+    </li>
+    {% endunless %}{% endfor %}
+    {% endfor %}
+  </ul>
+
+  <h2 class="year">all roadmaps</h2>
+  <ul class="post-list">
+    {% for subject in subjects %}
+    {% assign steps = site.roadmap | where: "subject", subject.subject %}
+    {% assign done = steps | where: "status", "done" %}
+    <li>
+      <a href="{{ subject.url | relative_url }}">{{ subject.title }}</a>
+      <span class="state">{% if subject.current %}current · {% endif %}{{ done.size }} of {{ steps.size }} done</span>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
