@@ -4,7 +4,7 @@ title: "Exercise: <what you'll work out>"
 subject: kaggle           # must match `subject:` in roadmap/<subject>.md
 stage: "<stage name>"     # must match one of that subject's stages
 order: 1                  # position inside the stage
-kind: exercise            # reading | exercise | question | experiment | contribution
+kind: exercise            # reading | exercise | question | discussion | experiment | contribution
 status: later             # later | doing | done
 next_action:              # one line: the first thing to do when you come back
 # owes:                   # things this step still owes after it's done

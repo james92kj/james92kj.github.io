@@ -126,6 +126,14 @@ Copy `_templates/paper-question.md` to `_roadmap/research-papers/<short-name>-q1
 
 Each question gets its own page, so you can open the next unanswered one, work on it, and keep the answer with it. Set `status: doing` on the question you're working on, and its card on the roadmap page will take you straight back to it.
 
+### Discuss an article
+
+Discussions holds one page per article you've read, where you explain it in your own words.
+
+Copy `_templates/discussion.md` to `_roadmap/discussions/<short-name>.md`. Fill in the title and link, and set `order` to the next number in the list.
+
+Set `status: doing` while you're writing it, so it sits in Pending and on the Discussions card, and `status: done` once the write-up exists. If a discussion should later become a blog post, add it under `owes` with `kind: article`.
+
 ### Pause or resume a subject
 
 In the subject's file, set `current: false` to take its card off Current tracks. It stays under All roadmaps. Set `current: true` to bring it back.
@@ -181,7 +189,7 @@ Add `math: true` to the step's fields and write LaTeX between double dollar sign
 | `subject` | A subject's id | Which roadmap the step belongs to |
 | `stage` | A section name | Which section it sits in |
 | `order` | A number | Its position inside the section |
-| `kind` | `reading`, `exercise`, `question`, `experiment`, `contribution` | The label on the step and in Pending |
+| `kind` | `reading`, `exercise`, `question`, `discussion`, `experiment`, `contribution` | The label on the step and in Pending |
 | `status` | `later`, `doing`, `done` | The mark on the roadmap; `doing` also puts it in Pending |
 | `next_action` | One line | The blue Next note |
 | `owes` | A list of `kind`, `title`, `done` | Outputs still owed from this step |
