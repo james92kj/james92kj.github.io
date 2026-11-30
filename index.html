@@ -1,7 +1,7 @@
 ---
-layout: home
+# The front page shows the roadmap overview, the same content as /roadmap/.
+layout: roadmap
+title: roadmap
+canonical_url: https://james92kj.github.io/roadmap/
 ---
-<section class="hero">
-  <h1 class="hero-name">i'm {{ site.author | downcase }}</h1>
-  {% if site.tagline %}<p class="hero-tagline">{{ site.tagline }}</p>{% endif %}
-</section>
+{% include roadmap-overview.html %}

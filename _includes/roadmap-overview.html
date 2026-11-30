@@ -1,0 +1,99 @@
+{% assign subjects = site.pages | where_exp: "p", "p.layout == 'subject'" | sort: "order" %}
+{% assign tracks = subjects | where_exp: "s", "s.current" %}
+
+<section>
+  <div class="head">
+    <h1>Current tracks</h1>
+    <p>{{ tracks.size }} {% if tracks.size == 1 %}subject{% else %}subjects{% endif %} chosen to work on now · sample content for now</p>
+  </div>
+  <div class="cards">
+    {% for subject in tracks %}
+    {% assign steps = site.roadmap | where: "subject", subject.subject %}
+    {% assign done = steps | where: "status", "done" %}
+    {% assign pct = 0 %}
+    {% if steps.size > 0 %}{% assign pct = done.size | times: 100 | divided_by: steps.size %}{% endif %}
+    {% assign resume = steps | where: "status", "doing" | first %}
+    {% unless resume %}
+      {% for stage in subject.stages %}
+        {% assign stage_steps = steps | where: "stage", stage | sort: "order" %}
+        {% for s in stage_steps %}
+          {% unless resume %}{% unless s.status == "done" %}{% assign resume = s %}{% endunless %}{% endunless %}
+        {% endfor %}
+      {% endfor %}
+    {% endunless %}
+    <article class="card">
+      <div class="row"><h2>{{ subject.title }}</h2><span class="mono muted">{{ done.size }} of {{ steps.size }} done</span></div>
+      <div class="bar"><span style="width: {{ pct }}%"></span></div>
+      {% if resume %}
+      <div>
+        <div class="mono muted">Left off at</div>
+        <div class="strong">{{ resume.stage }} › {{ resume.title }}</div>
+      </div>
+      {% if resume.next_action %}<div class="note"><span class="mono">Next</span>{{ resume.next_action }}</div>{% endif %}
+      <div class="actions">
+        <a class="btn primary" href="{{ resume.url | relative_url }}">Continue</a>
+        <a class="btn" href="{{ subject.url | relative_url }}">View roadmap</a>
+      </div>
+      {% else %}
+      <p class="muted">Every step is done.</p>
+      <div class="actions"><a class="btn" href="{{ subject.url | relative_url }}">View roadmap</a></div>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% assign pending_count = 0 %}
+{% capture pending_rows %}
+  {% for s in site.roadmap %}
+  {% assign owner = subjects | where: "subject", s.subject | first %}
+  {% if s.status == "doing" %}
+  {% assign pending_count = pending_count | plus: 1 %}
+  <div class="item">
+    <span class="kind"><span class="tag owed">{{ s.kind | default: "step" | capitalize }}</span></span>
+    <span class="what"><span class="strong">{{ s.title }}</span><small>{{ owner.title }} › {{ s.stage }} · In progress</small></span>
+    <a href="{{ s.url | relative_url }}">Open</a>
+  </div>
+  {% endif %}
+  {% for o in s.owes %}{% unless o.done %}
+  {% assign pending_count = pending_count | plus: 1 %}
+  <div class="item">
+    <span class="kind"><span class="tag owed">{{ o.kind | capitalize }}</span></span>
+    <span class="what"><span class="strong">{{ o.title }}</span><small>{{ owner.title }} › {{ s.title }} · Not written</small></span>
+    <a href="{{ s.url | relative_url }}">Open</a>
+  </div>
+  {% endunless %}{% endfor %}
+  {% endfor %}
+{% endcapture %}
+
+<section>
+  <div class="head">
+    <h1>Pending</h1>
+    <p>{{ pending_count }} {% if pending_count == 1 %}thing{% else %}things{% endif %} you still intend to finish</p>
+  </div>
+  {% if pending_count > 0 %}
+  <div class="list">{{ pending_rows }}</div>
+  {% else %}
+  <p class="empty">Nothing pending.</p>
+  {% endif %}
+</section>
+
+<section>
+  <div class="head">
+    <h1>All roadmaps</h1>
+    <p>Everything you're interested in, including what's for later</p>
+  </div>
+  <div class="list">
+    {% for subject in subjects %}
+    {% assign steps = site.roadmap | where: "subject", subject.subject %}
+    {% assign done = steps | where: "status", "done" %}
+    {% assign doing = steps | where: "status", "doing" %}
+    {% if subject.current %}{% assign state = "Current" %}{% elsif done.size > 0 or doing.size > 0 %}{% assign state = "Paused" %}{% else %}{% assign state = "Later" %}{% endif %}
+    <div class="item">
+      <span class="kind"><span class="tag {{ state | downcase }}">{{ state }}</span></span>
+      <span class="what"><span class="strong">{{ subject.title }}</span><small>{{ done.size }} of {{ steps.size }} steps done</small></span>
+      <a href="{{ subject.url | relative_url }}">View roadmap</a>
+    </div>
+    {% endfor %}
+  </div>
+</section>

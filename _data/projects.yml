@@ -1,7 +1,0 @@
-# One entry per project, shown on the home page.
-# Fields: title, summary, tags, link (optional), repo (optional), year
-- title: Exploration in multi-armed bandits
-  year: 2026
-  summary: Compared ε-greedy agents on the 10-armed testbed. ε = 0.1 found the best arm 82% of the time, versus 35% for pure greedy.
-  tags: [reinforcement learning, bandits]
-  link: /experiments/bandit-epsilon-greedy/

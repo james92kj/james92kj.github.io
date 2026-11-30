@@ -23,10 +23,11 @@ The roadmap at `/roadmap/` is built from one Markdown file per step.
 
 | What | File |
 | --- | --- |
-| About text | `_includes/about.md` |
-| Name, links, photo, site URL | `_config.yml` |
-| Projects on the home page | `_data/projects.yml` |
-| Colours and fonts | `assets/css/style.css` (variables at the top) |
+| Front page and `/roadmap/` overview | `_includes/roadmap-overview.html` |
+| Roadmap subjects and steps | `roadmap/<subject>.md`, `_roadmap/<subject>/` |
+| Name, links, site URL | `_config.yml` |
+| Blog colours and fonts | `assets/css/style.css` (variables at the top) |
+| Roadmap colours and fonts | `assets/css/roadmap.css` (variables at the top) |
 
 ## Preview locally
 
