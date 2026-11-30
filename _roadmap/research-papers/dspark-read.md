@@ -11,9 +11,11 @@ next_action: "Finish the introduction."
 
 [DSpark: Confidence-Scheduled Speculative Decoding with Semi-Autoregressive Generation](https://arxiv.org/abs/2607.05147) · [PDF](https://arxiv.org/pdf/2607.05147)
 
-## Why I'm reading it
-
 ## Notes
+
+No discussion notes added yet.
+
+## About the questions and exercises
 
 - Discussed on 13 and 14 October 2026.
 - The questions are paraphrased from my discussion notes, not word for word. The list may not be complete.

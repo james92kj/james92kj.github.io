@@ -11,9 +11,11 @@ next_action:
 
 [Efficiently Modeling Long Sequences with Structured State Spaces](https://arxiv.org/abs/2111.00396) · [PDF](https://arxiv.org/pdf/2111.00396)
 
-## Why I'm reading it
-
 ## Notes
+
+No discussion notes added yet.
+
+## About the questions and exercises
 
 - The questions are paraphrased from my discussion notes, not word for word. The list may not be complete.
 - Three exercises were noted during the reading. They are the last steps in this section.

@@ -11,9 +11,11 @@ next_action:
 
 [H-Spec: Parallel Speculative Decoding Without a Drafter-Side KV Cache](https://arxiv.org/abs/2609.24197) · [PDF](https://arxiv.org/pdf/2609.24197)
 
-## Why I'm reading it
-
 ## Notes
+
+No discussion notes added yet.
+
+## About the questions and exercises
 
 - The questions are paraphrased from my discussion notes, not word for word. The list may not be complete.
 - Exercise themes noted during the reading, exact wording not recovered: Latency equation. Direct target-KV reuse. Context-source ablation. Sequential versus block-parallel drafting. Causal correction / Markov head.
