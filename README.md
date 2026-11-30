@@ -12,7 +12,7 @@ Math: keep `math: true` in the front matter and write LaTeX between `$$ ... $$` 
 
 ## Update the roadmap
 
-The roadmap at `/roadmap/` is built from one Markdown file per step.
+The roadmap at `/roadmap/` is built from one Markdown file per step. The full manual, with the daily and weekly routine, is at `/manual/` (source: `manual.md`).
 
 - **Add a step:** copy `_templates/roadmap-step.md` to `_roadmap/<subject>/<short-name>.md` and fill it in.
 - **Move a step along:** change `status:` in its file to `later`, `doing` or `done`, and update `next_action:` before you stop.

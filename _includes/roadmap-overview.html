@@ -4,7 +4,7 @@
 <section>
   <div class="head">
     <h1>Current tracks</h1>
-    <p>{{ tracks.size }} {% if tracks.size == 1 %}subject{% else %}subjects{% endif %} chosen to work on now</p>
+    <p>{{ tracks.size }} {% if tracks.size == 1 %}subject{% else %}subjects{% endif %} chosen to work on now · <a href="{{ '/manual/' | relative_url }}">Manual</a></p>
   </div>
   <div class="cards">
     {% for subject in tracks %}

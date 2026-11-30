@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<article class="post">
+  <div class="step-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/roadmap/' | relative_url }}">Roadmap</a> / {{ page.title }}</nav>
+    <h1>{{ page.title }}</h1>
+    {% if page.lead %}<p class="muted">{{ page.lead }}</p>{% endif %}
+  </div>
+  <div class="notes">
+    {{ content }}
+  </div>
+</article>
