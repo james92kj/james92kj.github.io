@@ -4,7 +4,7 @@ subject: kaggle
 stage: "BYU: Locating Bacterial Flagellar Motors 2025"
 order: 1
 kind: reading
-status: later   # later | doing | done
+status: done   # later | doing | done
 ---
 
 ## Competition
