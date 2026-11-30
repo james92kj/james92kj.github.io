@@ -17,7 +17,6 @@ Math: keep `math: true` in the front matter and write LaTeX between `$$ ... $$` 
 | About text | `_includes/about.md` |
 | Name, links, photo, site URL | `_config.yml` |
 | Projects on the home page | `_data/projects.yml` |
-| Résumé | `resume.md` |
 | Colours and fonts | `assets/css/style.css` (variables at the top) |
 
 ## Preview locally
