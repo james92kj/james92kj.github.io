@@ -88,7 +88,7 @@ Line by line:
 - **`key=lambda d: d["confidence"]`** tells `sorted` what to compare: for each candidate `d`, use its confidence. A `lambda` is a small function written in one line.
 - **`while detections:`** keeps looping as long as the list is not empty.
 - **`detections.pop(0)`** removes the first item from the list and returns it.
-- **The list comprehension** keeps only the candidates that are farther than the threshold from `best`. Everything closer is dropped.
+- **The line that starts with `detections = [d for d in detections`** builds a new list from the old one. It goes through every candidate `d` and keeps it only if the test after `if` is true. This one-line way of building a list is called a list comprehension. Here the test is "farther than the threshold from `best`", so everything closer is dropped.
 - **`np.sqrt(dz² + dy² + dx²)`** is the straight-line distance between two points in 3D, in voxels.
 - **`kept`** comes back sorted by confidence, because each round takes the most confident candidate that is left. So `kept[0]` is always the best one overall.
 
