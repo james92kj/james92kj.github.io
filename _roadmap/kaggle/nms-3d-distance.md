@@ -52,6 +52,8 @@ The name describes the fix. Keep the **maximum**, the most confident candidate, 
 
 Ordinary non-maximum suppression works on boxes in one picture. It measures how much two boxes overlap, and removes the weaker box when the overlap is large.
 
+The overlap is measured with a number called **IoU**, short for intersection over union. It is the area the two boxes share, divided by the area they cover together. It is 0 when the boxes do not touch and 1 when they are the same box.
+
 That does not fit here, for two reasons.
 
 - **The copies are on different slices.** Two boxes on slices 164 and 165 are in different pictures, so they have no overlap to measure.
@@ -83,10 +85,35 @@ def nms_3d(detections, distance_threshold):
 Line by line:
 
 - **`sorted(..., reverse=True)`** puts the highest confidence first. It also makes a new list, so the caller's list is not changed.
+- **`key=lambda d: d["confidence"]`** tells `sorted` what to compare: for each candidate `d`, use its confidence. A `lambda` is a small function written in one line.
+- **`while detections:`** keeps looping as long as the list is not empty.
 - **`detections.pop(0)`** removes the first item from the list and returns it.
 - **The list comprehension** keeps only the candidates that are farther than the threshold from `best`. Everything closer is dropped.
 - **`np.sqrt(dz² + dy² + dx²)`** is the straight-line distance between two points in 3D, in voxels.
 - **`kept`** comes back sorted by confidence, because each round takes the most confident candidate that is left. So `kept[0]` is always the best one overall.
+
+## A small example by hand
+
+Four made-up candidates, all at `y` = 100 and `x` = 100 except the last, with a threshold of 4.8.
+
+| Name | z | y | x | Confidence |
+| --- | ---: | ---: | ---: | ---: |
+| A | 10 | 100 | 100 | 0.9 |
+| B | 12 | 100 | 100 | 0.8 |
+| C | 20 | 100 | 100 | 0.7 |
+| D | 21 | 103 | 100 | 0.6 |
+
+**Round 1.** A has the highest confidence, so A is kept. Then each of the others is measured against A.
+
+- B is 2 slices away: distance 2. That is under 4.8, so B is dropped.
+- C is 10 slices away: distance 10. C stays.
+- D is 11 slices and 3 rows away: distance √(11² + 3²) = √130 ≈ 11.4. D stays.
+
+**Round 2.** C is the most confident one left, so C is kept.
+
+- D is 1 slice and 3 rows from C: distance √(1² + 3²) = √10 ≈ 3.2. That is under 4.8, so D is dropped.
+
+Nothing is left, so the loop stops. The result is A and C: two separate spots, each shown by its most confident candidate.
 
 ## The threshold
 
@@ -95,6 +122,8 @@ final = nms_3d(all_detections, distance_threshold=24 * 0.2)   # 4.8 voxels
 ```
 
 The value comes from the host's notebook: the size of the training boxes, 24 pixels, times a setting of 0.2. The host calls that setting an IoU threshold, but in the code it is only a fraction of the box size. The result is a plain distance: two candidates within 4.8 voxels of each other count as the same spot.
+
+A **threshold** is a limit that a decision depends on. Here the decision is "same spot or not", and the limit is 4.8 voxels.
 
 ## A trace on the real boxes
 
@@ -223,6 +252,18 @@ A larger threshold only matters once the pipeline uses more than the top point, 
 ## Cost
 
 Each round compares the kept point with every candidate that is left. In the worst case, where nothing is ever dropped, that is about n² ÷ 2 distance calculations for n candidates. With 27 candidates it takes no time worth measuring. The detector, not this step, is where the seconds go.
+
+## Words used on this page
+
+| Word | Plain meaning |
+| --- | --- |
+| Candidate | One point `(z, y, x)` with a confidence, made from one box. |
+| Non-maximum suppression (NMS) | Keep the most confident candidate and remove the others that sit on the same spot. |
+| Suppress | Remove from the list. |
+| Threshold | A limit that a decision depends on. Here: closer than 4.8 voxels means the same spot. |
+| IoU | Intersection over union: how much two boxes overlap, from 0 (not at all) to 1 (the same box). |
+| Round | One pass of the loop: keep the best candidate left and drop its neighbours. |
+| Straight-line distance | The length of a ruler laid from one point to the other, here measured in voxels. |
 
 ## Check yourself
 

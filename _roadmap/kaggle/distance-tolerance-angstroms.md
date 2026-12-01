@@ -21,6 +21,8 @@ Studied only. The snippets below check the arithmetic. My own scoring function, 
 
 Take the straight-line distance in 3D between the predicted point and the true motor centre. If it is 1000 Å or less, the prediction is a hit. If it is more, the prediction is scored as a miss.
 
+The competition writes the limit as τ, the Greek letter tau. That is why the code below calls it `tau`. A limit like this, which says how much error is allowed, is called a **tolerance**.
+
 Two things in that rule need explaining: the ångström, and how a distance in voxels becomes a distance in ångströms.
 
 ## What an ångström is
@@ -70,6 +72,8 @@ def tolerance_in_voxels(voxel_spacing, tau=1000.0):
 print(round(tolerance_in_voxels(15.6), 1))   # 64.1
 ```
 
+`tau=1000.0` in the first line is a default value. If the function is called without a second number, it uses 1000.
+
 The training tomograms come in ten different spacings. This builds the full table from the label file.
 
 ```python
@@ -97,6 +101,8 @@ Voxel spacing
 19.7                  49                51
 ```
 
+Reading the output: the first column is the voxel spacing, the second is how many tomograms have that spacing, and the third is the allowed error in voxels. For example, 263 tomograms have a spacing of 13.1 Å, and for them a prediction may be up to 76 voxels from the motor.
+
 Apart from three very zoomed-in tomograms, the allowed error is between 51 and 76 voxels. That is a generous target. The motor has to be found roughly, not to the exact voxel.
 
 ## Is a prediction a hit?
@@ -109,7 +115,14 @@ def is_hit(pred, truth, voxel_spacing, tau=1000.0):
     return distance_voxels * voxel_spacing <= tau
 ```
 
-`np.linalg.norm` of the difference is the straight-line distance: the square root of the three squared differences added up.
+The function works in four small steps:
+
+1. **Subtract the two points.** This gives how far apart they are along `z`, along `y` and along `x`.
+2. **Square each of the three differences and add them up.**
+3. **Take the square root.** Steps 2 and 3 together are what `np.linalg.norm` does. The result is the straight-line distance in voxels.
+4. **Multiply by the voxel spacing** to get ångströms, and compare with 1000.
+
+The straight-line distance is the length of a ruler laid from one point to the other. It is also called the Euclidean distance.
 
 **My own prediction.** For `tomo_00e047` the pipeline answered `(164, 544, 602)` and the label is `(169, 546, 603)`.
 
@@ -117,7 +130,7 @@ def is_hit(pred, truth, voxel_spacing, tau=1000.0):
 print(is_hit((164, 544, 602), (169, 546, 603), voxel_spacing=15.6))   # True
 ```
 
-The distance is √(5² + 2² + 1²) = √30 ≈ 5.5 voxels. In real length that is 5.5 × 15.6 ≈ 85 Å, far inside the limit of 1000 Å.
+The two points differ by 5 slices, 2 rows and 1 column. The distance is √(5² + 2² + 1²) = √(25 + 4 + 1) = √30 ≈ 5.5 voxels. In real length that is 5.5 × 15.6 ≈ 85 Å, far inside the limit of 1000 Å.
 
 **A point in the wrong place.** `(169, 546, 800)` is on the right slice and the right row, but 197 voxels away along `x`. That is 197 × 15.6 ≈ 3,073 Å, so it is a miss.
 
@@ -171,6 +184,19 @@ The tomograms were taken at different zoom levels. A fixed number of voxels woul
 - **Rough is enough.** An error of 5 slices in `z` costs nothing when the limit is 64 voxels.
 - **The spacing of a test tomogram is not needed to predict.** The model answers in voxels, and the scoring does the conversion.
 - **A local score needs the spacing.** My own scoring function will have to read `Voxel spacing` for each tomogram to decide hit or miss.
+
+## Words used on this page
+
+| Word | Plain meaning |
+| --- | --- |
+| Ångström (Å) | A unit of length for very small things. 10 Å is 1 nanometre. |
+| Voxel | A 3D pixel: one small cube of the scan. |
+| Voxel spacing | The real length of one voxel, in ångströms. It is the scale of the scan. |
+| Tolerance | How much error is allowed. Here it is 1000 Å. |
+| τ (tau) | The competition's symbol for the tolerance. |
+| Straight-line distance | The length of a ruler laid from one point to the other. Also called Euclidean distance. |
+| Hit | A prediction within the tolerance of the true motor. |
+| Miss | A prediction outside the tolerance, or no prediction, when there is a motor. |
 
 ## Check yourself
 

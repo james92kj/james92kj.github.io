@@ -87,6 +87,12 @@ def predict_tomogram(tomo_dir):
     return best["z"], best["y"], best["x"], best["confidence"], len(slice_files)
 ```
 
+Reading the last lines:
+
+- **`if not final:`** is true when the list is empty, which means no box passed the cut-off.
+- **The function returns five values at once**: `z`, `y`, `x`, the confidence, and the number of slices. The last two are only used for the progress line that is printed for each tomogram.
+- **`0.0`** is returned as the confidence when there is no motor, so the caller always gets a number.
+
 The function has three parts, and each has its own page:
 
 1. The two nested loops are [slice-by-slice detection](/roadmap/kaggle/slice-by-slice-detection/).
@@ -126,6 +132,13 @@ tomo_01a877: 300 slices -> (142, 641, 285) confidence 0.78  [60 s]
 2  tomo_01a877           142           641           285
 ```
 
+Reading the code and the output:
+
+- **`sorted(os.listdir(test_dir))`** gives the names of the test tomograms in a fixed order.
+- **`z, y, x, conf, n = predict_tomogram(...)`** takes the five returned values apart into five names.
+- **`{conf:.2f}`** prints the confidence with two decimals.
+- **`time.time() - t0`** is the number of seconds since the loop started. So the time in square brackets is a running total, not the time for that one tomogram. The second tomogram took 49 − 42 = 7 seconds.
+
 Printing the columns of `sample_submission.csv` first is a cheap check that my file uses exactly the same names.
 
 ## Result on the three practice tomograms
@@ -160,10 +173,10 @@ It does not show that the model is good. These three tomograms are in the traini
 
 The hidden test set has about 900 tomograms, and the whole run must finish in 12 hours.
 
-- On GPU, about 20 seconds for each tomogram gives roughly 5 hours.
-- On CPU, about 75 seconds for each tomogram gives roughly 19 hours, which is over the limit.
+- **On GPU:** 60 seconds for three tomograms is 20 seconds each. 20 × 900 = 18,000 seconds, which is 5 hours.
+- **On CPU:** 225 seconds for three tomograms is 75 seconds each. 75 × 900 = 67,500 seconds, which is almost 19 hours. That is over the limit.
 
-So the submitted notebook has to run with the GPU on. Both figures are estimates from three tomograms. The 500-slice one took 42 seconds on GPU, so the real total could be higher.
+So the submitted notebook has to run with the GPU on. Both figures are estimates from three tomograms. The first tomogram in the run, with 500 slices, took 42 seconds on GPU, so the real total could be higher.
 
 I submitted this notebook, version 6, on 26 November 2026. It was my first real submission to the competition.
 
@@ -172,6 +185,19 @@ I submitted this notebook, version 6, on 26 November 2026. It was my first real 
 - **The length of the run.** A real motor gave 19 boxes in a row and a false alarm gave 1 to 4. The rule looks only at the single highest confidence and ignores how many slices agree.
 - **Every other candidate.** If the top point is a false alarm and the real motor is second, the answer is wrong, and nothing in the rule can notice.
 - **Any tuning of the cut-off.** 0.45 is the host's value. Because a miss costs four times as much as a false alarm in the [F2 score](/roadmap/kaggle/f-beta-score/), a lower cut-off may score better. Choosing it properly needs a validation score, which I do not have yet.
+
+## Words used on this page
+
+| Word | Plain meaning |
+| --- | --- |
+| Pipeline | The chain of steps that turns a tomogram into one answer. |
+| Candidate | One point `(z, y, x)` with a confidence, made from one box. |
+| Cut-off | The confidence below which a box is thrown away. Here it is 0.45. |
+| Practice tomogram | One of the 3 test tomograms a notebook can see. They are copies of training tomograms. |
+| Hidden test set | The roughly 900 tomograms Kaggle scores on. I never see them. |
+| Submission | The file `submission.csv`, or the act of sending the notebook to be scored. |
+| Validation | Testing on held-back data whose answers are known, to get my own score. |
+| Tolerance | How far a prediction may be from the true motor: 1000 Å. |
 
 ## Check yourself
 

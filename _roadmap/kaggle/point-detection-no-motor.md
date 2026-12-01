@@ -58,6 +58,8 @@ Output:
 648
 ```
 
+`labels.shape` gives the size of the table as (rows, columns). `nunique()` counts how many different values a column has, so it counts each tomogram once, however many rows it has.
+
 There are 737 rows for 648 tomograms. Three tomograms show the three cases.
 
 ```python
@@ -106,6 +108,14 @@ Number of motors
 Name: count, dtype: int64
 ```
 
+Reading the code:
+
+- **`drop_duplicates("tomo_id")`** keeps the first row for each tomogram and throws away the repeats. The result has 648 rows, one for each tomogram.
+- **`value_counts()`** counts how many tomograms have each value of `Number of motors`.
+- **`sort_index()`** puts the result in order of that value, from 0 motors up to 10.
+
+Reading the output: 286 tomograms have 0 motors, 313 have 1, 30 have 2, and so on. One tomogram has 10.
+
 | Motors | Tomograms | Share |
 | --- | ---: | ---: |
 | None | 286 | 44% |
@@ -146,6 +156,12 @@ submission = pd.DataFrame(rows)
 submission.to_csv("submission.csv", index=False)
 ```
 
+Reading the code:
+
+- **`rows`** is a list. Each item is a small dictionary for one tomogram: its name and the three numbers of the answer.
+- **`pd.DataFrame(rows)`** turns that list into a table with one row for each tomogram.
+- **`to_csv("submission.csv", index=False)`** writes the table to a file. `index=False` stops pandas from adding its own row numbers as an extra column, which would make the file invalid.
+
 The column names must match `sample_submission.csv` exactly, and the file must be called `submission.csv`.
 
 ## Why the place matters
@@ -183,7 +199,26 @@ tomo_c84b8e       2           1
 tomo_e6f7f7       2           1
 ```
 
+Reading the code:
+
+- **`groupby("tomo_id").size()`** counts the rows for each tomogram. Tomograms with no motor are left out first, because their single row is not a motor.
+- **`stated`** is the number each tomogram claims in `Number of motors`.
+- **`check`** puts the two counts side by side, and the last line prints only the tomograms where they differ.
+
 Four tomograms say they have two motors but give the position of only one. It does not affect inference with a borrowed model. It will matter when I train my own, because a motor with no label teaches the model that a real motor is background.
+
+## Words used on this page
+
+| Word | Plain meaning |
+| --- | --- |
+| Classification | Picking a label for the whole sample, such as "motor" or "no motor". |
+| Detection | Finding where something is, not only whether it is there. |
+| Label | The known correct answer for a training tomogram. |
+| False alarm | Saying there is a motor in a tomogram that has none. |
+| Miss | A real motor that was not found, or was placed too far away. |
+| Submission | The file `submission.csv`, with one answer for each test tomogram. |
+| Test set | The tomograms the score is measured on. The real one is hidden. |
+| DataFrame | The pandas word for a table with named columns. |
 
 ## Check yourself
 

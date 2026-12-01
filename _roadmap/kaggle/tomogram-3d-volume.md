@@ -75,6 +75,8 @@ Two details matter here.
 - **`sorted` is needed.** `os.listdir` returns the names in no particular order. The names are padded with zeros, so sorting them as text puts them in slice order.
 - **The position in the sorted list is `z`.** `files[169]` is `slice_0169.jpg`. The whole inference loop later relies on this.
 
+Why the zeros in the names matter: text is sorted one character at a time, not by its value as a number. Without the zeros, `slice_10.jpg` would come before `slice_2.jpg`, because the character `1` comes before the character `2`. With four digits in every name, `slice_0002.jpg` comes before `slice_0010.jpg`, which is the right order.
+
 ## One slice is one grey image
 
 ```python
@@ -92,6 +94,12 @@ Output:
 ```
 
 Mode `L` means a grey image with one number from 0 to 255 for each pixel. There is no colour.
+
+0 is black, 255 is white, and the numbers between are shades of grey.
+
+In the file name, `{z:04d}` writes the number `z` with four digits and fills the front with zeros. So 169 becomes `0169`, and the name is `slice_0169.jpg`.
+
+`PIL` is the Python library that opens picture files. `Image.open` reads the file, `img.size` is the size of the picture, and `img.mode` says what kind of picture it is.
 
 ## The three axes and their order
 
@@ -113,6 +121,10 @@ Output:
 169.0 546.0 603.0
 300 959 928
 ```
+
+Reading the code: `labels[labels.tomo_id == "tomo_00e047"]` keeps only the rows for this tomogram, and `.iloc[0]` takes the first of them. The position prints as `169.0`, with a decimal point, because pandas stores those columns as decimal numbers. The value is still the whole number 169.
+
+An **axis** is one of the directions of the block. A 3D block has three, numbered 0, 1 and 2.
 
 | Axis | Name | Size here | In a book | In the scan |
 | --- | --- | ---: | --- | --- |
@@ -137,7 +149,16 @@ print(volume.shape, volume.dtype)   # (300, 959, 928) uint8 for tomo_00e047
 value = volume[169, 546, 603]        # the voxel at the labelled motor centre
 ```
 
-The array is indexed the same way as the label: `volume[z, y, x]`. At one byte for each voxel, this tomogram needs about 267 MB of memory.
+Step by step:
+
+- **`np.array(Image.open(...))`** turns one slice into a grid of numbers with 959 rows and 928 columns. NumPy is the Python library for grids of numbers, which it calls arrays.
+- **`np.stack([...])`** puts the 300 grids on top of each other. That adds a new first direction, which is `z`.
+- **`volume.shape`** is the size of the block along each axis: `(300, 959, 928)`.
+- **`uint8`** is the kind of number stored: a whole number from 0 to 255 that takes one byte of memory.
+
+The array is indexed the same way as the label: `volume[z, y, x]`.
+
+The memory needed is one byte for each voxel: 300 × 959 × 928 = 266,985,600 bytes, which is about 267 MB. A tomogram with 800 slices of the same size would need about 712 MB.
 
 This snippet is not part of my kernel. It was checked on a small stack of made-up images, not on the real tomogram.
 {: .caution}
@@ -211,6 +232,20 @@ Name: count, dtype: int64
 ```
 
 Slice height runs from 924 to 1912 pixels and slice width from 924 to 1847. So code must never assume a fixed shape. It should read the number of slices from the folder and the size from the image.
+
+## Words used on this page
+
+| Word | Plain meaning |
+| --- | --- |
+| Tomogram | A 3D scan of one bacterium, stored as a stack of slices. |
+| Slice | One flat grey picture from the stack. Its number is `z`. |
+| Pixel | One small square of a picture, with one grey value. |
+| Voxel | A 3D pixel: one small cube of the scan, with one grey value. |
+| Axis | One of the three directions of the block: 0 is `z`, 1 is `y`, 2 is `x`. |
+| Shape | The size of the block along each axis, counted in voxels. |
+| Array | A grid of numbers in NumPy. A slice is a 2D array and a tomogram is a 3D array. |
+| `uint8` | A whole number from 0 to 255 that takes one byte. |
+| Label | The known correct answer for a training tomogram: where its motor is. |
 
 ## Check yourself
 

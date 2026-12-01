@@ -63,6 +63,10 @@ With β = 2:
 F2 = 5·TP / (5·TP + 4·FN + FP)
 ```
 
+The numbers come straight from β. β² is 2 × 2 = 4, and 1 + β² is 5. So TP is multiplied by 5 and FN by 4.
+
+The same formula as a function:
+
 ```python
 def fbeta(tp, fn, fp, beta=2.0):
     b2 = beta ** 2
@@ -70,7 +74,11 @@ def fbeta(tp, fn, fp, beta=2.0):
     return (1 + b2) * tp / denominator if denominator else 0.0
 ```
 
-The `if denominator else 0.0` covers the case where all three counts are zero, which would otherwise divide by zero.
+Reading the code:
+
+- `beta ** 2` is β squared. In Python, two stars mean "to the power of".
+- **`denominator`** is the bottom of the fraction.
+- **`if denominator else 0.0`** covers the case where all three counts are zero. Dividing by zero is an error, so the function returns 0 in that case.
 
 ## What β = 2 does
 
@@ -106,6 +114,18 @@ print(round(fbeta(tp=6, fn=0, fp=3), 2))   # 0.91
 print(round(fbeta(tp=0, fn=6, fp=0), 2))   # 0.0
 ```
 
+Worked out by hand for the careful model:
+
+- Precision = 4 ÷ (4 + 1) = 0.80. It claimed 5 motors and 4 were real.
+- Recall = 4 ÷ (4 + 2) = 0.67. There were 6 real motors and it found 4.
+- F2 = 5 × 4 ÷ (5 × 4 + 4 × 2 + 1) = 20 ÷ 29 = 0.69.
+
+And for the bold model:
+
+- Precision = 6 ÷ (6 + 3) = 0.67.
+- Recall = 6 ÷ (6 + 0) = 1.00.
+- F2 = 5 × 6 ÷ (5 × 6 + 4 × 0 + 3) = 30 ÷ 33 = 0.91.
+
 The bold model makes three times as many false alarms and still scores much higher.
 
 ## What it means for decisions
@@ -125,6 +145,20 @@ The formula needs three counts, and the counts come from comparing my answers wi
 4. Test it on a few hand-made cases where I know the right score.
 
 This is the next step in my plan. Until it exists I have no local score.
+
+## Words used on this page
+
+| Word | Plain meaning |
+| --- | --- |
+| TP (true positive) | There is a motor and my point is within 1000 Å of it. |
+| FN (false negative) | There is a motor and I missed it: I said "no motor" or pointed too far away. |
+| FP (false positive) | There is no motor and I pointed somewhere anyway. A false alarm. |
+| Precision | Of the motors I claimed, the share that were real. |
+| Recall | Of the real motors, the share that I found. |
+| β (beta) | The number that sets how much more recall counts than precision. Here it is 2. |
+| F1 | The score with β = 1. A miss and a false alarm cost the same. |
+| F2 | The score with β = 2. A miss costs four times as much as a false alarm. |
+| Cut-off | The confidence below which a box is thrown away. Also called a threshold. |
 
 ## Check yourself
 

@@ -110,6 +110,8 @@ PKG        = /kaggle/input/notebooks/andrewjdarley/ultralytics-for-offline-insta
 MODEL_PATH = /kaggle/input/notebooks/andrewjdarley/train-yolo/yolo_weights/motor_detector/weights/best.pt
 ```
 
+`os.walk` visits a folder and every folder inside it, one after another. On each visit it gives three things: the path of the folder it is in (`root`), the folders inside it (`dirs`) and the files inside it (`files`).
+
 `dirs[:] = []` tells `os.walk` not to go any deeper from the current folder. Without it, the search would walk through every slice of every tomogram.
 
 ## Installing without internet
@@ -121,12 +123,17 @@ MODEL_PATH = /kaggle/input/notebooks/andrewjdarley/train-yolo/yolo_weights/motor
 !rm -rf ./packages
 ```
 
+A line that starts with `!` is not Python. The notebook hands it to the computer's command line. Inside such a line, `{PKG}` is replaced by the value of the Python variable `PKG`.
+
 | Part | What it does |
 | --- | --- |
-| `tar xfz ... archive.tar.gz` | Unpacks the archive into a local `packages` folder |
+| `tar xfz ... archive.tar.gz` | Unpacks the archive into a local `packages` folder. `x` means extract, `f` means from this file, `z` means the file is compressed |
+| `ls ./packages` with `head -40` | Lists the first 40 files that were unpacked |
+| `pip install ... ultralytics ultralytics-thop` | Installs these two packages |
 | `--no-index` | Tells pip not to look on the internet at all |
 | `--find-links=./packages` | Tells pip to look for package files in this folder |
 | `--no-deps` | Installs only the packages named, not the other packages they ask for |
+| `-q` | Quiet: prints less while installing |
 | `rm -rf ./packages` | Removes the unpacked files so they do not end up in the notebook's output |
 
 ## Why `--no-deps` was needed
@@ -138,6 +145,8 @@ numpy-2.1.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
 pandas-2.2.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
 scipy-1.15.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
 ```
+
+Two words first. A `.whl` file, called a **wheel**, is a package that is ready to install. A **dependency** is another package that a package needs in order to work. `ultralytics` has many: numpy, torch, pandas and others. Normally pip installs the dependencies too.
 
 The archive was built in March 2025. `cp310` in a file name means the file was built for Python 3.10. Kaggle now runs a newer Python with newer libraries:
 
@@ -221,6 +230,20 @@ Old public notebooks break in small ways: a path has moved, a library is newer. 
 3. Read the first error only.
 4. Fix that one thing.
 5. Run again.
+
+## Words used on this page
+
+| Word | Plain meaning |
+| --- | --- |
+| Code competition | A competition where I submit a notebook and Kaggle runs it on hidden data. |
+| Notebook (kernel) | A program made of cells that runs on Kaggle's machines. Kaggle also calls it a kernel. |
+| Input | Data, a model or another notebook's output that is attached to a notebook. |
+| Archive | One file that holds many files packed together, such as `archive.tar.gz`. |
+| pip | The tool that installs Python packages. |
+| Wheel | A `.whl` file: a Python package that is ready to install. |
+| Dependency | Another package that a package needs in order to work. |
+| Offline | Without an internet connection. |
+| Weights | The numbers a model learned in training, saved in a file such as `best.pt`. |
 
 ## Check yourself
 

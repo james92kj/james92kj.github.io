@@ -74,11 +74,20 @@ ultralytics 8.3.80
 {0: 'motor'}
 ```
 
+`MODEL_PATH` points to a file called `best.pt`. That file holds the **weights**: the numbers the model learned while it was being trained. `YOLO(MODEL_PATH)` builds the model and loads those numbers into it. `model.names` lists the kinds of thing the model can find, and here there is only one.
+
+Two words that are easy to mix up:
+
+- **Training** is teaching a model, by showing it many examples with the right answers.
+- **Inference** is using a trained model to make predictions.
+
+On this page I only do inference.
+
 From the host's public notebooks, three facts about how it was trained explain what it does later.
 
 - **The labels are points, but a detector needs boxes.** The host drew a 24 × 24 pixel square around each labelled motor centre.
 - **Only slices near the motor were used.** For each motor, the slices from 4 below to 4 above the labelled one, which is 9 slices.
-- **The training slices had their contrast stretched** between the 2nd and 98th percentile before they were saved.
+- **The training slices had their contrast stretched** between the 2nd and 98th percentile before they were saved. In plain words: the darkest 2% of the pixels were set to black, the brightest 2% were set to white, and everything between was spread over the full range from black to white. Faint detail is easier to see afterwards.
 
 Getting YOLO to install in a notebook with no internet is its own topic: [Offline install for a code competition](/roadmap/kaggle/offline-install/).
 
@@ -128,6 +137,14 @@ corners (x1, y1, x2, y2): tensor([[590.9124, 533.9350, 613.5953, 556.2093]], dev
 confidence: tensor([0.7235], device='cuda:0')
 ```
 
+Reading the code and the output:
+
+- **`f"{tomo_dir}/{slice_files[z]}"`** builds the path to one file by joining the folder and the file name. With `z = 169` it ends in `slice_0169.jpg`.
+- **`verbose=False`** stops the model from printing a line for every picture.
+- **`results[0]`** is the result for the first picture. Only one picture was given, so there is only one result.
+- **`tensor`** is PyTorch's word for a grid of numbers.
+- **`device='cuda:0'`** means the numbers are held on the first GPU. A GPU is a chip that does this kind of calculation much faster than the main processor, the CPU.
+
 A box is five numbers.
 
 | Number | Meaning | Value on slice 169 |
@@ -176,8 +193,12 @@ Line by line:
 
 - **`BATCH = 16`** gives the model 16 slices in one call. It is faster than one call for each slice, mostly on a GPU.
 - **`model(paths, ...)`** returns one result for each path, in the same order.
+- **`enumerate(results)`** gives each result together with its position `j` in the batch: 0 for the first, 1 for the second, and so on.
 - **`z = start + j`** recovers the slice number. `start` is where the batch begins in the sorted list and `j` is the position inside the batch. This only works because the file list is sorted.
 - **`result.boxes.xyxy.tolist()`** is the list of corner coordinates for that slice. Most slices have none, so the inner loop does nothing for them.
+- **`.tolist()`** turns a tensor into an ordinary Python list.
+- **`zip(...)`** walks through two lists together, so each box's corners come with that box's confidence.
+- **`all_detections.append({...})`** adds one small dictionary for each box, with its `z`, `y`, `x` and confidence.
 - **`round((y1 + y2) / 2)`** is the centre of the box, rounded to a whole pixel.
 
 ## What came out
@@ -276,6 +297,8 @@ The model kept 27 boxes on 300 slices. They fall into five groups.
 - **Lower it** and more boxes are kept: fewer missed motors, more false alarms.
 - **Raise it** and fewer are kept: fewer false alarms, more misses.
 
+A cut-off like this is also called a **threshold**. It is a setting I choose, not something the model learned.
+
 The [F2 score](/roadmap/kaggle/f-beta-score/) punishes a miss four times as hard as a false alarm, so this number is worth tuning. I have used the host's value and have not tuned it yet. Tuning it needs a local score first.
 
 ## Limits of this method
@@ -286,6 +309,23 @@ The [F2 score](/roadmap/kaggle/f-beta-score/) punishes a miss four times as hard
 
 Not tested: the training slices had their contrast stretched, and inference reads the JPEG files as they are, both in the host's notebook and in mine. I do not know yet whether that difference costs anything.
 {: .caution}
+
+## Words used on this page
+
+| Word | Plain meaning |
+| --- | --- |
+| Object detector | A model that looks at one picture and draws boxes around the things it was trained to find. |
+| Box | A rectangle the model draws, given by its top-left and bottom-right corners. |
+| Confidence | The model's own score, from 0 to 1, for how sure it is of a box. |
+| Cut-off (threshold) | The confidence below which a box is thrown away. Here it is 0.45. |
+| Weights | The numbers a model learned in training, saved in a file such as `best.pt`. |
+| Training | Teaching a model with examples that have the right answers. |
+| Inference | Using a trained model to make predictions. |
+| Batch | A group of pictures given to the model in one call. Here it is 16. |
+| GPU | A chip that runs models much faster than the main processor (CPU). |
+| Tensor | PyTorch's word for a grid of numbers. |
+| False alarm | A box where there is no motor. |
+| Candidate | One point `(z, y, x)` with a confidence, made from one box. |
 
 ## Check yourself
 
