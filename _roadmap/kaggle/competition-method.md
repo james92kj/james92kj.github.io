@@ -2,7 +2,7 @@
 title: "Study one competition method"
 subject: kaggle
 stage: "BYU: Locating Bacterial Flagellar Motors 2025"
-order: 2
+order: 10
 kind: experiment
 status: later   # later | doing | done
 owes:
