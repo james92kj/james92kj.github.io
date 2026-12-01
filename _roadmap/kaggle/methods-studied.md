@@ -27,11 +27,6 @@ Studied only. I have not written my own scoring function yet.
 - **Distance tolerance in ångströms.** A predicted point is correct only if it lies within 1000 Å of the true motor centre. Positions are in voxels, so the tolerance is converted for each tomogram with its voxel spacing (ångströms per voxel). At 15.6 Å per voxel, 1000 Å is about 64 voxels.
 - **F-beta with β = 2.** `F2 = 5·TP / (5·TP + 4·FN + FP)`. A missed motor costs four times as much as a false alarm, so recall matters more than precision.
 
-### Validation
-
-- **Folds by tomogram, stratified on motor presence.** The 737 label rows are first reduced to one row per tomogram (648), then split into 5 folds with `StratifiedKFold` on a `has_motor` flag. Splitting by tomogram keeps every slice of a tomogram on the same side of the split, which prevents leakage. Stratifying keeps the share of tomograms with a motor at about 56% in every fold, so each fold's score measures the same thing.
-- **One fixed fold file.** The fold numbers are saved once in `folds.csv` and every later model uses that file. A change in score can then only come from the model, and predictions from different models can be combined fairly.
-
 ### Inference: a 2D detector on a 3D volume
 
 Run with the host's public YOLOv8 weights (one class, `motor`). I wrote the inference loop; I did not train the model.
