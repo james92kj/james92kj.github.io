@@ -101,6 +101,21 @@ In the file name, `{z:04d}` writes the number `z` with four digits and fills the
 
 `PIL` is the Python library that opens picture files. `Image.open` reads the file, `img.size` is the size of the picture, and `img.mode` says what kind of picture it is.
 
+This is that slice. The code that draws it comes [further down](#three-places-where-the-order-trips-you-up).
+
+<figure>
+<img src="/assets/img/roadmap/kaggle-byu/slice-with-motor.jpg" alt="Slice 169 of tomo_00e047: a grey, grainy picture with one dark curved bacterium. A red circle marks the motor at the lower tip of the cell." width="664" height="690">
+<figcaption>Slice 169 of <code>tomo_00e047</code>, from my exploration kernel. The red circle marks the labelled motor. Picture data: the competition's training set.</figcaption>
+</figure>
+
+What the picture shows:
+
+- **The large dark curved shape is the bacterium.** The darker line around it is the outer wall of the cell.
+- **The motor is the small spot inside the red circle**, at the lower tip of the cell. The host's training boxes for a motor are 24 × 24 pixels, and the picture is 928 pixels wide. The thing I am looking for is tiny.
+- **The grain everywhere is noise.** It is random speckle from the microscope, not detail of the cell. It is one reason the motor is hard to see.
+- **The numbers on the left count rows (`y`) and start at 0 at the top.** So `y` grows downward, the opposite of a school graph. The numbers along the bottom count columns (`x`) from the left.
+- **The circle is at row 546, column 603.** Find about 550 on the left edge and about 600 on the bottom edge, and they meet at the circle. That is the label `(169, 546, 603)` without its first number, which is the slice.
+
 ## The three axes and their order
 
 The label file gives the shape of every tomogram and the position of its motor. This is the row for the same tomogram.
@@ -180,8 +195,21 @@ plt.figure(figsize=(8, 8))
 plt.imshow(img, cmap="gray")
 plt.scatter([x], [y], s=300, facecolors="none", edgecolors="red")
 plt.title(f"tomo_00e047, slice {z}")
+plt.savefig("slice_with_motor.png", dpi=100)
 plt.show()
 ```
+
+This is the cell that drew the picture of slice 169 near the top of this page.
+
+Reading the code:
+
+- **`plt.figure(figsize=(8, 8))`** starts a new drawing that is 8 inches wide and 8 inches high.
+- **`plt.imshow(img, cmap="gray")`** draws the slice. `cmap="gray"` tells Matplotlib to show the numbers as shades of grey. Without it, a one-number image is drawn in false colours.
+- **`plt.scatter([x], [y], ...)`** draws one marker at column `x`, row `y`. `s=300` is the size of the marker. `facecolors="none"` leaves the inside empty, so the marker is a ring and does not hide the motor. `edgecolors="red"` makes the ring red.
+- **`plt.savefig("slice_with_motor.png", dpi=100)`** writes the drawing to a file. `dpi` means dots per inch. 8 inches at 100 dots per inch gives a picture of 800 × 800 pixels.
+- **`plt.show()`** displays the drawing in the notebook.
+
+If I had written `plt.scatter([y], [x])`, the ring would land at column 546, row 603. That is about 80 pixels away from the motor, down and to the left, and there is no error message to warn me.
 
 **3. PIL crops with `(left, upper, right, lower)`.** That is `x` first again.
 
@@ -204,10 +232,48 @@ for ax, dz in zip(axes, offsets):
     ax.imshow(crop, cmap="gray")
     ax.set_title(f"slice {z + dz} ({dz:+d})")
     ax.axis("off")
+plt.savefig("motor_neighbours.png", dpi=100, bbox_inches="tight")
 plt.show()
 ```
 
-The motor is clear near the labelled slice and fades away from it. The detector later confirmed this with numbers: it found this motor on 19 slices in a row, from slice 161 to slice 179. That run is the subject of [slice-by-slice detection](/roadmap/kaggle/slice-by-slice-detection/).
+Reading the code:
+
+- **`offsets`** is how far to step from the labelled slice. `-40` means 40 slices below it, `0` is the labelled slice itself, and `40` means 40 slices above it.
+- **`plt.subplots(1, len(offsets))`** makes one row of 7 small drawings. `axes` is the list of those 7 drawings.
+- **`zip(axes, offsets)`** walks through the two lists together: the first drawing with the first offset, the second with the second, and so on.
+- **`z + dz`** is the slice to open. With `z = 169` and `dz = -40` it is slice 129.
+- **`{dz:+d}`** writes the number with its sign, so 10 is written as `+10` and -10 as `-10`.
+- **`ax.axis("off")`** hides the pixel numbers around each small drawing.
+- **`bbox_inches="tight"`** trims the empty white border when the file is saved.
+
+The result, one square for each of the 7 slices:
+
+<figure>
+<div class="tiles">
+<img src="/assets/img/roadmap/kaggle-byu/neighbour-slice-129.jpg" alt="The square around the motor on slice 129, 40 slices below the labelled slice." width="215" height="232" loading="lazy">
+<img src="/assets/img/roadmap/kaggle-byu/neighbour-slice-149.jpg" alt="The square around the motor on slice 149, 20 slices below the labelled slice." width="215" height="232" loading="lazy">
+<img src="/assets/img/roadmap/kaggle-byu/neighbour-slice-159.jpg" alt="The square around the motor on slice 159, 10 slices below the labelled slice." width="215" height="232" loading="lazy">
+<img src="/assets/img/roadmap/kaggle-byu/neighbour-slice-169.jpg" alt="The square around the motor on slice 169, the labelled slice." width="215" height="232" loading="lazy">
+<img src="/assets/img/roadmap/kaggle-byu/neighbour-slice-179.jpg" alt="The square around the motor on slice 179, 10 slices above the labelled slice." width="215" height="232" loading="lazy">
+<img src="/assets/img/roadmap/kaggle-byu/neighbour-slice-189.jpg" alt="The square around the motor on slice 189, 20 slices above the labelled slice." width="215" height="232" loading="lazy">
+<img src="/assets/img/roadmap/kaggle-byu/neighbour-slice-209.jpg" alt="The square around the motor on slice 209, 40 slices above the labelled slice." width="215" height="232" loading="lazy">
+</div>
+<figcaption>The same 200 × 200 square on seven slices of <code>tomo_00e047</code>. The labelled motor is at the centre of every square. The kernel draws the seven in one row. Here they wrap into rows so each stays large enough to read.</figcaption>
+</figure>
+
+What the squares show:
+
+- **Slices 129 and 149 (40 and 20 below).** The cell wall runs smoothly through the centre of the square. There is a dark streak at the lower right, and it is not joined to the cell.
+- **Slice 159 (10 below).** The wall is still smooth at the centre. The dark streak is closer to the cell.
+- **Slice 169 (the labelled slice).** Something breaks the smooth wall at the centre, and a faint line joins the cell to the dark streak.
+- **Slice 179 (10 above).** The streak is now clearly attached to the cell at the centre of the square.
+- **Slice 189 (20 above).** The same shape is still there, and fainter.
+- **Slice 209 (40 above).** The whole square is blurred and the wall of the cell is hard to see.
+
+I read the dark streak as the tail of the bacterium, the flagellum, and the motor as the place where the tail is fixed into the cell wall. That is my own reading of these pictures. I have not checked it with the host or with a biologist.
+{: .caution}
+
+So the motor is clear near the labelled slice and fades away from it. The detector later confirmed this with numbers: it found this motor on 19 slices in a row, from slice 161 to slice 179. That run is the subject of [slice-by-slice detection](/roadmap/kaggle/slice-by-slice-detection/).
 
 ## Sizes differ between tomograms
 
@@ -246,6 +312,8 @@ Slice height runs from 924 to 1912 pixels and slice width from 924 to 1847. So c
 | Array | A grid of numbers in NumPy. A slice is a 2D array and a tomogram is a 3D array. |
 | `uint8` | A whole number from 0 to 255 that takes one byte. |
 | Label | The known correct answer for a training tomogram: where its motor is. |
+| Noise | Random speckle in the picture that comes from the microscope, not from the cell. |
+| Flagellum | The tail a bacterium spins to swim. The motor is the part that spins it. |
 
 ## Check yourself
 

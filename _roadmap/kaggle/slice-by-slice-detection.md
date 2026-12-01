@@ -159,6 +159,22 @@ Reading them:
 - **The box is about 23 pixels wide.** The model learned to draw squares the size of the 24 × 24 training boxes.
 - **`conf=0.45` is the cut-off.** Boxes with a lower confidence are thrown away before I see them. The value is the host's setting.
 
+The same box drawn on the picture:
+
+<figure>
+<img src="/assets/img/roadmap/kaggle-byu/slice-169-box.jpg" alt="An enlarged square of slice 169 around the motor. A small yellow square, the model's box, sits on the lower tip of the cell where the motor is." width="597" height="594" loading="lazy">
+<figcaption>The 200 × 200 square around the motor on slice 169, enlarged three times. The picture is from my exploration kernel. The yellow square is the model's box. I drew it afterwards from the four corner numbers above; the kernel did not draw it.</figcaption>
+</figure>
+
+How the box was placed on this square, step by step:
+
+1. The square was cut from the slice starting at column 603 − 100 = 503 and row 546 − 100 = 446.
+2. So the box's left edge is 590.9 − 503 = 87.9 pixels from the left of the square, and its top edge is 533.9 − 446 = 87.9 pixels from the top.
+3. Its right edge is 613.6 − 503 = 110.6 and its bottom edge is 556.2 − 446 = 110.2.
+4. The centre of the square is at 100, 100, which is the labelled motor. The box runs from about 88 to about 110 in both directions, so the label sits almost exactly in its middle.
+
+The box is small. It covers about 23 of the 200 pixels across this square, and the full slice is 928 pixels wide.
+
 ## Every slice: boxes become 3D points
 
 The same call, in a loop over all 300 slices.
@@ -287,6 +303,7 @@ The model kept 27 boxes on 300 slices. They fall into five groups.
 
 - **A real motor gives a long run of boxes with high confidence.** 19 slices in a row, 13 of them above 0.69.
 - **False alarms are short and weaker.** One to four slices, and never above 0.60.
+- **The pictures agree.** The seven squares on the [tomogram page](/roadmap/kaggle/tomogram-3d-volume/#a-motor-spans-many-slices) show the same motor by eye: clear around slice 169 and gone 40 slices away.
 - **The model fires on more slices than it was trained on.** It learned from 9 slices around each motor and found this one on 19.
 - **The most confident slice is not the labelled one.** The peak is at slice 164, with 0.79. The label says 169, where the confidence is 0.72. The gap is 5 slices, far inside the allowed error of 64 voxels.
 

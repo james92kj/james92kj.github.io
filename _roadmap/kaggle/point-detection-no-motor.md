@@ -124,6 +124,62 @@ Reading the output: 286 tomograms have 0 motors, 313 have 1, 30 have 2, and so o
 
 Almost half of the training tomograms are empty. A pipeline that always answers with a point would raise a false alarm on every one of them.
 
+## What an empty tomogram looks like
+
+"Empty" means there is no motor. It does not mean the picture is empty. To see the difference I opened a tomogram whose label says 0 motors.
+
+```python
+import os
+import matplotlib.pyplot as plt
+from PIL import Image
+
+# An empty tomogram for comparison (0 motors in train_labels.csv)
+empty_dir = os.path.join(DATA, "train", "tomo_0308c5")
+empty_files = sorted(os.listdir(empty_dir))
+mid = len(empty_files) // 2
+empty = Image.open(os.path.join(empty_dir, empty_files[mid]))
+print(len(empty_files), empty.size)
+
+plt.figure(figsize=(8, 8))
+plt.imshow(empty, cmap="gray")
+plt.title(f"tomo_0308c5 (no motor), slice {mid}")
+plt.savefig("slice_empty.png", dpi=100)
+plt.show()
+```
+
+Output:
+
+```text
+300 (928, 960)
+```
+
+Reading the code:
+
+- **`tomo_0308c5`** is a training tomogram with `-1, -1, -1` as its position and 0 in `Number of motors`.
+- **`sorted(os.listdir(empty_dir))`** lists the slice files in order, so the position in the list is the slice number.
+- **`len(empty_files) // 2`** picks the middle slice. `//` is division that drops the remainder. There are 300 slices, and 300 // 2 = 150.
+- **`empty.size`** is `(928, 960)`: 928 pixels wide and 960 high. PIL gives the width first.
+- **`plt.imshow(empty, cmap="gray")`** draws the slice in shades of grey, and **`plt.savefig`** writes the drawing to a file.
+
+Here it is next to the slice that has a motor.
+
+<figure>
+<div class="pair">
+<img src="/assets/img/roadmap/kaggle-byu/slice-with-motor.jpg" alt="Slice 169 of tomo_00e047: one dark curved bacterium, with a red circle around the motor at the lower tip of the cell." width="664" height="690" loading="lazy">
+<img src="/assets/img/roadmap/kaggle-byu/slice-empty.jpg" alt="Slice 150 of tomo_0308c5: a dark rod-shaped bacterium with three round grey patches inside it, and no circle, because this tomogram has no motor." width="664" height="690" loading="lazy">
+</div>
+<figcaption>First: slice 169 of <code>tomo_00e047</code>, with its motor circled in red. Second: slice 150 of <code>tomo_0308c5</code>, which has no motor. Both are from my exploration kernel. Picture data: the competition's training set.</figcaption>
+</figure>
+
+What the two pictures show:
+
+- **Both have a bacterium in them.** In each one there is a dark body with a darker wall around it. An empty tomogram is a scan of a real cell.
+- **The only difference that matters is one small spot.** The first picture has a motor inside the red circle. The second has nothing to circle.
+- **The second picture has round things that are not motors.** There are three round grey patches inside the cell. The label says this tomogram has no motor, so they are something else. I do not know what they are.
+- **One slice is not the whole answer.** The label says there is no motor anywhere in the 300 slices of `tomo_0308c5`. The picture shows only slice 150.
+
+So the "whether" decision is not "is there a cell in this scan?". There always is. It is "does this cell show a motor?", and that depends on a spot about 24 pixels wide. A model that fires on anything round would raise a false alarm here.
+
 ## Train and test differ
 
 The hidden test set has about 900 tomograms, and each holds zero or one motor. The training set also has 49 tomograms with two or more motors, up to 10.
