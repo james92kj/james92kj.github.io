@@ -35,7 +35,7 @@ layout: default
 </div>
 
 <div class="step-body">
-  <div class="notes">
+  <div class="notes{% if page.article %} article{% endif %}">
     {% if body == "" %}
     <p class="empty" style="margin-top: 16px">No notes yet.</p>
     {% else %}

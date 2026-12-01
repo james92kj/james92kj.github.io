@@ -195,8 +195,29 @@ section { display: flex; flex-direction: column; gap: 16px; }
 .post .notes h3 { font-family: inherit; font-size: 16px; font-weight: 600; color: var(--ink); margin: 20px 0 6px; }
 .post .notes table { font-size: 15px; }
 
+/* A step written like a blog post: add `article: true` to the step's fields */
+.notes.article { padding: 12px 32px 32px; font-size: 16px; line-height: 1.6; }
+.notes.article h2 { font-size: 20px; }
+.notes.article h3 { font-family: inherit; font-size: 16px; font-weight: 600; color: var(--ink); margin: 20px 0 6px; }
+.notes.article table { font-size: 15px; }
+.article .lead { font-size: 18px; line-height: 1.5; color: var(--text2); margin: 16px 0 12px; }
+.article .caution { background: var(--orange-bg); color: var(--orange-ink); border-radius: 4px; padding: 12px 16px; margin: 16px 0; }
+.article #markdown-toc { margin: 16px 0 0; padding: 12px 16px 12px 36px; background: var(--bg); border-radius: 4px; font-size: 14px; line-height: 1.45; }
+.article #markdown-toc li { margin: 3px 0; }
+.article #markdown-toc ul { margin: 2px 0; }
+.article figure { margin: 20px 0; overflow-x: auto; }
+.article figure svg { display: block; width: 100%; min-width: 520px; max-width: 640px; height: auto; margin: 0 auto; }
+.article figcaption { text-align: center; color: var(--text2); font-size: 13px; line-height: 1.45; margin-top: 8px; }
+.article details { margin: 8px 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 4px; }
+.article details[open] { background: var(--bg); }
+.article summary { cursor: pointer; font-weight: 500; }
+.article details p:last-child { margin-bottom: 0; }
+.article .language-text pre { background: var(--surface); border: 1px solid var(--line); }
+.article .highlight .s, .article .highlight .s1, .article .highlight .s2, .article .highlight .sa, .article .highlight .si { color: #0B5D4A; }
+.article .highlight .mi, .article .highlight .mf, .article .highlight .nf { color: var(--blue-ink); }
+
 @media (max-width: 600px) {
-  .post .notes { padding: 8px 18px 24px; }
+  .post .notes, .notes.article { padding: 8px 18px 24px; }
   .top { padding: 12px 16px; }
   #nav { gap: 0; }
   #nav a { padding: 12px 8px; }

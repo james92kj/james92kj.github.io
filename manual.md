@@ -196,6 +196,7 @@ Add `math: true` to the step's fields and write LaTeX between double dollar sign
 | `next_action` | One line | The blue Next note |
 | `owes` | A list of `kind`, `title`, `done` | Outputs still owed from this step |
 | `math` | `true` | Turns on math rendering for the page |
+| `article` | `true` | Lays the step's notes out like a blog post: larger text, a contents list, figures and callouts |
 
 ## Rules that keep it working
 
