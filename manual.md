@@ -15,7 +15,7 @@ The roadmap has three levels.
 
 Everything on the roadmap is drawn from the steps. You never edit the roadmap page directly.
 
-The roadmap isn't linked from the menu or the front page, which show only the blog. Open it by typing its address: `james92kj.github.io/roadmap/`. Bookmark it. Search engines are asked not to list it, but anyone who has the address can still open it.
+The roadmap isn't linked from the menu, which shows only About and Blog, or from the front page. Open it by typing its address: `james92kj.github.io/roadmap/`. Bookmark it. Search engines are asked not to list it, but anyone who has the address can still open it.
 
 | What you see | Where it comes from |
 | --- | --- |

@@ -8,28 +8,41 @@
   {% if page.url contains '/roadmap/' or page.url == '/manual/' %}<meta name="robots" content="noindex">{% endif %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f3f0e8'/><text x='16' y='23' font-family='Georgia,serif' font-style='italic' font-size='20' text-anchor='middle' fill='%231c1b19'>b</text></svg>">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
   {% if page.math %}
   <script>
-    window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] } };
+    window.MathJax = { tex: { tags: "ams", inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] } };
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
   {% endif %}
 </head>
-<body>
+<body{% if page.url contains '/roadmap/' %} class="wide"{% endif %}>
   {% assign path = page.url %}
-  <header class="top">
-    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title | downcase }}/</a>
+  <header class="top"><div class="top-in">
+    <a class="brand" href="{{ '/' | relative_url }}"><b>Bellman</b> Bytes</a>
     <nav id="nav" aria-label="Main">
-      <a href="{{ '/experiments/' | relative_url }}" {% if path contains '/experiments/' or path == '/' %}class="on" aria-current="page"{% endif %}>Blog</a>
+      <a href="{{ '/' | relative_url }}" {% if path == '/' %}class="on" aria-current="page"{% endif %}>about</a>
+      <a href="{{ '/experiments/' | relative_url }}" {% if path contains '/experiments/' %}class="on" aria-current="page"{% endif %}>blog</a>
+      <button id="theme" type="button" aria-label="Switch between light and dark">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 1.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg>
+      </button>
     </nav>
-  </header>
+  </div></header>
 
   <main>
     {{ content }}
   </main>
+  <footer class="foot">© {{ site.time | date: "%Y" }} {{ site.author }}. Built with Jekyll. Look based on <a href="https://github.com/alshedivat/al-folio">al-folio</a>.</footer>
   <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
 </body>
 </html>

@@ -1,8 +1,15 @@
 ---
-# The front page shows the blog list, the same content as /experiments/.
+# The front page is the About page. The blog list is at /experiments/.
 # The roadmap is not linked anywhere public; open it by typing /roadmap/.
 layout: default
-title: blog
-canonical_url: https://james92kj.github.io/experiments/
+title: about
 ---
-{% include post-list.html %}
+<article class="post about-page">
+  <h1><b>Bellman</b> Bytes</h1>
+  <p class="meta">{{ site.tagline }}</p>
+  <div class="notes">
+    <p>Hi, I'm James. This is my lab notebook for machine learning: experiments, results, plots and code.</p>
+    <p>I write about deep learning, maths, reinforcement learning and programming. You can read the posts on the <a href="{{ '/experiments/' | relative_url }}">blog</a>.</p>
+    <p>{% for link in site.links %}<a href="{{ link.url }}">{{ link.name }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+  </div>
+</article>
